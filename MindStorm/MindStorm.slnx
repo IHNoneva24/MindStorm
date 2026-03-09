@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MindStorm.vcxproj" Id="a192e885-170f-4979-80aa-4c0d38c4e2e8" />
+</Solution>
