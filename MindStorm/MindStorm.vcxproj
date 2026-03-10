@@ -19,7 +19,14 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\mainMenu.cpp" />
     <ClCompile Include="src\MindStorm.cpp" />
+    <ClCompile Include="src\screen.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\enum.h" />
+    <ClInclude Include="src\screens.h" />
+    <ClInclude Include="src\updateScreen.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -113,7 +120,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)/vendor/raylib/lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)/vendor/raylib/lib;$(ProjectDir)/src</AdditionalLibraryDirectories>
       <AdditionalDependencies>raylib.lib;winmm.lib;opengl32.lib;gdi32.lib;kernel32.lib;user32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
@@ -131,7 +138,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)/vendor/raylib/lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)/vendor/raylib/lib;$(ProjectDir)/src</AdditionalLibraryDirectories>
       <AdditionalDependencies>raylib.lib;winmm.lib;opengl32.lib;gdi32.lib;kernel32.lib;user32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
