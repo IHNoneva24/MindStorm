@@ -1,7 +1,8 @@
 #pragma once
+#include "enum.h"
 
-void drawMainMenu();
-void drawGame();
-void drawLogin();
-void drawRegister();
-void drawClassroom();
+void DrawMainMenu(Screen& currentScreen);
+void DrawGame(Screen& currentScreen);
+void DrawLogin(Screen& currentScreen);
+void DrawRegister(Screen& currentScreen);
+void DrawClassroom(Screen& currentScreen);

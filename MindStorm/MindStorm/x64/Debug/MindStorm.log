@@ -1,6 +1,2 @@
-﻿  MindStorm.cpp
-  screen.cpp
-  Generating Code...
-  LINK : C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\x64\Debug\MindStorm.exe not found or not built by the last incremental link; performing full link
-LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+﻿  mainMenu.cpp
   MindStorm.vcxproj -> C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\x64\Debug\MindStorm.exe

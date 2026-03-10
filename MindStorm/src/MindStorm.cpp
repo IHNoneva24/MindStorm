@@ -1,15 +1,17 @@
 ﻿#include "raylib.h"
 #include "enum.h"
-#include "updateScreen.h"
+#include "screen.h"
 
 int main() {
     InitWindow(800, 600, "MindStorm");
+
+    InitScreens(800, 600);
 
     Screen currentScreen = MAINMENU;
 
     while (!WindowShouldClose()) {
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(BLACK);
 
         updateScreen(currentScreen);
 
