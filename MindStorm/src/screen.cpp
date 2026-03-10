@@ -1,12 +1,21 @@
-#include "enum.h"
+#include "screen.h"
 #include "screens.h"
 
-void updateScreen(Screen cureentScreen) {
-	switch (cureentScreen) {
-		case MAINMENU: drawMainMenu(); break;
-		case GAME: drawGame(); break;
-		case LOGIN: drawLogin(); break;
-		case REGISTER: drawRegister(); break;
-		case CLASSROOM: drawClassroom(); break;
+
+int screenW;
+int screenH;
+
+void InitScreens(int width, int height) {
+	screenW = width;
+	screenH = height;
+}
+
+void updateScreen(Screen& currentScreen) {
+	switch (currentScreen) {
+	case MAINMENU:  DrawMainMenu(currentScreen);  break;
+	case GAME:      DrawGame(currentScreen);      break;
+	case LOGIN:     DrawLogin(currentScreen);     break;
+	case REGISTER:  DrawRegister(currentScreen);  break;
+	case CLASSROOM: DrawClassroom(currentScreen); break;
 	}
-};
+}

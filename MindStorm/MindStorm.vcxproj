@@ -26,7 +26,7 @@
   <ItemGroup>
     <ClInclude Include="src\enum.h" />
     <ClInclude Include="src\screens.h" />
-    <ClInclude Include="src\updateScreen.h" />
+    <ClInclude Include="src\screen.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

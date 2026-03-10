@@ -29,7 +29,7 @@
     <ClInclude Include="src\enum.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\updateScreen.h">
+    <ClInclude Include="src\screen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\screens.h">
