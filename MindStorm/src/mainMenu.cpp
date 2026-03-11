@@ -103,6 +103,5 @@ void DrawMainMenu(Screen& currentScreen) {
 }
 
 void DrawGame(Screen& currentScreen) { (void)currentScreen; }
-void DrawLogin(Screen& currentScreen) { (void)currentScreen; }
 void DrawRegister(Screen& currentScreen) { (void)currentScreen; }
 void DrawClassroom(Screen& currentScreen) { (void)currentScreen; }
