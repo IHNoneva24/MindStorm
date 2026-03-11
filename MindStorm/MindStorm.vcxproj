@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="src\mainMenu.cpp" />
     <ClCompile Include="src\MindStorm.cpp" />
+    <ClCompile Include="src\register.cpp" />
     <ClCompile Include="src\screen.cpp" />
     <ClCompile Include="src\login.cpp" />
   </ItemGroup>

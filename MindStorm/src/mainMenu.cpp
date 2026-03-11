@@ -101,7 +101,3 @@ void DrawMainMenu(Screen& currentScreen) {
         if (CheckCollisionPointRec(mouse, exitBtn))   CloseWindow();
     }
 }
-
-void DrawGame(Screen& currentScreen) { (void)currentScreen; }
-void DrawRegister(Screen& currentScreen) { (void)currentScreen; }
-void DrawClassroom(Screen& currentScreen) { (void)currentScreen; }

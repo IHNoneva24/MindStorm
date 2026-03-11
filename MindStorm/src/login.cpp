@@ -18,6 +18,7 @@ static bool showError = false;
 
 static Texture2D loginBrain;
 static Texture2D loginLamp;
+static Texture2D loginClassroom;
 static bool loginTexturesLoaded = false;
 
 static unsigned int FNV1a(const char* str) {
@@ -147,6 +148,7 @@ void DrawLogin(Screen& currentScreen) {
     if (!loginTexturesLoaded) {
         loginBrain = LoadTexture("assets/brainy.png");
         loginLamp = LoadTexture("assets/bulb.png");
+        loginClassroom = LoadTexture("assets/main-menu-background.png");
         loginTexturesLoaded = true;
     }
 
@@ -155,11 +157,10 @@ void DrawLogin(Screen& currentScreen) {
 
     DrawRectangle(0, 0, screenW / 2, screenH, CLR_BG_LEFT);
 
-    DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 18, 35, 18, 255 });
-    DrawRectangleGradientV(screenW / 2, 0, screenW / 2, screenH,
-        { 30, 65, 35, 200 }, { 10, 25, 12, 220 });
-    for (int y = 0; y < screenH; y += 4)
-        DrawRectangle(screenW / 2, y, screenW / 2, 1, { 0, 0, 0, 18 });
+    Rectangle classroomSrc = { 0, 0, (float)loginClassroom.width, (float)loginClassroom.height };
+    Rectangle classroomDst = { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH };
+    DrawTexturePro(loginClassroom, classroomSrc, classroomDst, Vector2{ 0, 0 }, 0.0f, WHITE);
+    DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0, 0, 0, 100 });
 
     float brainH = screenH * 0.55f;
     float brainW = brainH * ((float)loginBrain.width / loginBrain.height);
@@ -271,3 +272,6 @@ void DrawLogin(Screen& currentScreen) {
         currentScreen = MAINMENU;
     }
 }
+
+void DrawGame(Screen& currentScreen) { (void)currentScreen; }
+void DrawClassroom(Screen& currentScreen) { (void)currentScreen; }
