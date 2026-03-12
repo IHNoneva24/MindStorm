@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\startGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\startGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\mainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\mainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screens.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\screens.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,41 +30,54 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "register.cpp",
-              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\register.cpp",
-              "RelativeDocumentMoniker": "src\\register.cpp",
-              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\register.cpp",
-              "RelativeToolTip": "src\\register.cpp",
-              "ViewState": "AgIAALAAAAAAAAAAAAAYwMQAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-11T18:30:54.066Z",
+              "DocumentIndex": 3,
+              "Title": "screens.h",
+              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screens.h",
+              "RelativeDocumentMoniker": "src\\screens.h",
+              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screens.h",
+              "RelativeToolTip": "src\\screens.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-03-12T19:28:56.619Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "mainMenu.cpp",
-              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\mainMenu.cpp",
-              "RelativeDocumentMoniker": "src\\mainMenu.cpp",
-              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\mainMenu.cpp",
-              "RelativeToolTip": "src\\mainMenu.cpp",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAGcAAAAAAAAAAAAAAA==",
+              "Title": "login.cpp",
+              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\login.cpp",
+              "RelativeDocumentMoniker": "src\\login.cpp",
+              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\login.cpp",
+              "RelativeToolTip": "src\\login.cpp",
+              "ViewState": "AgIAAO4AAAAAAAAAAAAtwBcBAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-11T18:29:46.489Z",
+              "WhenOpened": "2026-03-12T19:57:29.711Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "login.cpp",
-              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\login.cpp",
-              "RelativeDocumentMoniker": "src\\login.cpp",
-              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\login.cpp*",
-              "RelativeToolTip": "src\\login.cpp*",
-              "ViewState": "AgIAAKgAAAAAAAAAAAAYwK0AAAAfAAAAAAAAAA==",
+              "Title": "startGame.cpp",
+              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\startGame.cpp",
+              "RelativeDocumentMoniker": "src\\startGame.cpp",
+              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\startGame.cpp*",
+              "RelativeToolTip": "src\\startGame.cpp*",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADsAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-11T18:05:49.602Z",
+              "WhenOpened": "2026-03-12T19:37:39.982Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "screen.cpp",
+              "DocumentMoniker": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screen.cpp",
+              "RelativeDocumentMoniker": "src\\screen.cpp",
+              "ToolTip": "C:\\Users\\media01\\OneDrive - \u041F\u0413\u041A\u041F\u0418 - \u0411\u0443\u0440\u0433\u0430\u0441\\Documents\\repos\\console apps\\MindStorm\\MindStorm\\src\\screen.cpp",
+              "RelativeToolTip": "src\\screen.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-03-12T19:23:00.862Z",
               "EditorCaption": ""
             }
           ]

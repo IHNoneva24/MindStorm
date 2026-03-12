@@ -10,6 +10,8 @@
 extern int screenW;
 extern int screenH;
 
+char loggedInUser[32] = "";
+
 static char usernameInput[32] = "";
 static char passwordInput[32] = "";
 static bool focusUsername = true;
@@ -222,10 +224,11 @@ void DrawLogin(Screen& currentScreen) {
             showError = true;
         }
         else if (CheckCredentials(usernameInput, passwordInput)) {
+            strcpy(loggedInUser, usernameInput);
             usernameInput[0] = '\0';
             passwordInput[0] = '\0';
             showError = false;
-            currentScreen = CLASSROOM;
+            currentScreen = STARTGAME;
         }
         else {
             strcpy(errorMsg, "Invalid username or password.");
@@ -239,10 +242,11 @@ void DrawLogin(Screen& currentScreen) {
             showError = true;
         }
         else if (CheckCredentials(usernameInput, passwordInput)) {
+            strcpy(loggedInUser, usernameInput);
             usernameInput[0] = '\0';
             passwordInput[0] = '\0';
             showError = false;
-            currentScreen = CLASSROOM;
+            currentScreen = STARTGAME;
         }
         else {
             strcpy(errorMsg, "Invalid username or password.");
@@ -273,5 +277,4 @@ void DrawLogin(Screen& currentScreen) {
     }
 }
 
-void DrawGame(Screen& currentScreen) { (void)currentScreen; }
 void DrawClassroom(Screen& currentScreen) { (void)currentScreen; }

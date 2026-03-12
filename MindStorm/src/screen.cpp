@@ -12,6 +12,7 @@ void InitScreens(int width, int height) {
 
 void updateScreen(Screen& currentScreen) {
 	switch (currentScreen) {
+	case STARTGAME: DrawStartGame(currentScreen); break;
 	case MAINMENU:  DrawMainMenu(currentScreen);  break;
 	case GAME:      DrawGame(currentScreen);      break;
 	case LOGIN:     DrawLogin(currentScreen);     break;

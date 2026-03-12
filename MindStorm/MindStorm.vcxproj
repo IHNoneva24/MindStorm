@@ -24,6 +24,7 @@
     <ClCompile Include="src\register.cpp" />
     <ClCompile Include="src\screen.cpp" />
     <ClCompile Include="src\login.cpp" />
+    <ClCompile Include="src\startGame.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\enum.h" />

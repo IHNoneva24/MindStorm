@@ -6,3 +6,4 @@ void DrawGame(Screen& currentScreen);
 void DrawLogin(Screen& currentScreen);
 void DrawRegister(Screen& currentScreen);
 void DrawClassroom(Screen& currentScreen);
+void DrawStartGame(Screen& StartGame);

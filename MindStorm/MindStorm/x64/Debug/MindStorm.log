@@ -1,3 +1,4 @@
-﻿  login.cpp
-C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\src\login.cpp(179,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+﻿  startGame.cpp
+C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\src\startGame.cpp(65,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\src\startGame.cpp(66,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
   MindStorm.vcxproj -> C:\Users\media01\OneDrive - ПГКПИ - Бургас\Documents\repos\console apps\MindStorm\MindStorm\x64\Debug\MindStorm.exe

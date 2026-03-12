@@ -5,5 +5,6 @@ enum Screen{
 	GAME,
 	LOGIN,
 	REGISTER,
-	CLASSROOM
+	CLASSROOM,
+	STARTGAME
 };
