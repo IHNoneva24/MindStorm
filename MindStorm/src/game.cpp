@@ -31,6 +31,20 @@ struct Rock { float x, y; int variant; float scale; };
 static Rock  gmRocks[12];
 static bool  gmRocksInit = false;
 
+static bool DrawCustomButton(Rectangle rect, const char* text, Vector2 mouse, Color normal, Color hover) {
+    bool isHover = CheckCollisionPointRec(mouse, rect);
+    bool isDown = isHover && IsMouseButtonDown(MOUSE_LEFT_BUTTON);
+
+    DrawRectangleRounded({ rect.x + 3, rect.y + 3, rect.width, rect.height }, 0.25f, 10, { 0, 0, 0, 120 });
+    DrawRectangleRounded(rect, 0.25f, 10, isHover ? hover : normal);
+
+    int fs = 22;
+    int tw = MeasureText(text, fs);
+    DrawText(text, (int)(rect.x + rect.width / 2 - tw / 2), (int)(rect.y + rect.height / 2 - fs / 2), fs, WHITE);
+
+    return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
+}
+
 static float RandF(float lo, float hi) {
     return lo + (hi - lo) * ((float)GetRandomValue(0, 10000) / 10000.0f);
 }
@@ -89,7 +103,6 @@ void DrawGame(Screen& currentScreen) {
     float cy = screenH / 2.0f;
     float base = (screenW < screenH ? screenW : screenH) * 0.40f;
 
-    // Grid is centered on screen
     float ox = cx - GW * TILE / 2.0f;
     float oy = cy - GH * TILE / 2.0f;
 
@@ -122,13 +135,11 @@ void DrawGame(Screen& currentScreen) {
     gmRockTimer += GetFrameTime();
     if (gmRockTimer >= 0.10f) { gmRockTimer = 0.0f; gmRockFrame = (gmRockFrame + 1) % 16; }
 
-    // ── Water ──────────────────────────────────────────────────────────────────
     for (int ty = 0; ty * TILE < screenH + TILE; ty++)
         for (int tx = 0; tx * TILE < screenW + TILE; tx++)
             DrawTexturePro(gmWater, { 0,0,64,64 },
                 { (float)(tx * TILE),(float)(ty * TILE),64,64 }, { 0,0 }, 0.0f, WHITE);
 
-    // ── Grass pass 1: solid fill ───────────────────────────────────────────────
     Rectangle solid = TS(1, 1);
     for (int gy = 0; gy < GH; gy++)
         for (int gx = 0; gx < GW; gx++)
@@ -137,7 +148,6 @@ void DrawGame(Screen& currentScreen) {
                     { ox + gx * TILE, oy + gy * TILE, (float)TILE, (float)TILE },
                     { 0,0 }, 0.0f, WHITE);
 
-    // ── Grass pass 2: edge overlay ─────────────────────────────────────────────
     for (int gy = 0; gy < GH; gy++) {
         for (int gx = 0; gx < GW; gx++) {
             if (!gmGrid[gy][gx]) continue;
@@ -157,7 +167,6 @@ void DrawGame(Screen& currentScreen) {
         }
     }
 
-    // ── Water rocks ────────────────────────────────────────────────────────────
     for (int i = 0; i < 12; i++) {
         Texture2D& rt = gmWaterRocks[gmRocks[i].variant];
         int   rfw = rt.width / 16;
@@ -169,7 +178,6 @@ void DrawGame(Screen& currentScreen) {
             { 0,0 }, 0.0f, WHITE);
     }
 
-    // ── Houses ─────────────────────────────────────────────────────────────────
     float hW = 128 * 1.2f;
     float hH = 192 * 1.2f;
     float hR = base * 0.55f;
@@ -181,7 +189,6 @@ void DrawGame(Screen& currentScreen) {
             { hx, hy, hW, hH }, { 0,0 }, 0.0f, WHITE);
     }
 
-    // ── Trees (inside edge, not floating) ─────────────────────────────────────
     int   tfw = gmTree.width / 8;
     float tScale = 0.60f;
     float tW = tfw * tScale;
@@ -195,5 +202,9 @@ void DrawGame(Screen& currentScreen) {
         float tx = cx + cosf(angle) * inset - tW / 2.0f;
         float ty2 = cy + sinf(angle) * inset - tH / 2.0f;
         DrawTexturePro(gmTree, tSrc, { tx, ty2, tW, tH }, { 0,0 }, 0.0f, WHITE);
+    }
+
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        currentScreen = STARTGAME;
     }
 }

@@ -9,6 +9,8 @@ int main() {
 
     Screen currentScreen = MAINMENU;
 
+    SetExitKey(0);
+
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);

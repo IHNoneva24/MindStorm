@@ -77,35 +77,30 @@ void DrawRules(Screen& currentScreen) {
         { 0, 0, (float)screenW, (float)screenH },
         { 0, 0 }, 0.0f, WHITE);
 
-    // 1. Заглавие
     const char* title = "MIND STORM RULES";
     int titleFontSize = 40;
     int titleWidth = MeasureText(title, titleFontSize);
     int titleX = screenW / 2 - titleWidth / 2;
 
-    DrawText(title, titleX + 2, 22, titleFontSize, BLACK); // Сянка
+    DrawText(title, titleX + 2, 22, titleFontSize, BLACK);
     DrawText(title, titleX, 20, titleFontSize, WHITE);
 
-    // ЗЕЛЕНА ЛИНИЯ ПОД ЗАГЛАВИЕТО (като на снимката)
     DrawRectangle(titleX, 20 + titleFontSize + 5, titleWidth, 3, { 30, 110, 60, 255 });
 
-    // 2. ТЕКСТ ВЪРХУ ДЪСКАТА (С АВТОМАТИЧНО ПРЕНАСЯНЕ)
-    // x = 460 (за да почне от дъската), width = 340 (за да не излиза вдясно)
-    Rectangle boardArea = { 385, 180, 340, 300 };
+    Rectangle boardArea = { 385, 170, 340, 300 };
 
     const char* rulesText =
         "1. ENTER A CLASS.\n"
         "2. REVISE, COMPLETE QUIZES \n AND DO YOUR HOMEWORK.\n"
         "3. USE W, A, S, D TO WALK.\n"
         "4. ENTER A CLASS BY\n CLICKING E.\n"
-        "5. SEE YOUR SCOREBORED AND HOMEWORK IN YOUR KINGDOM";
+        "5. SEE YOUR SCOREBOARD AND HOMEWORK IN YOUR KINGDOM. \n"
+        "6. TO GO BACK TO PRESS ESC";
 
-    // Използваме DrawTextEx, която поддържа '\n' и прецизно позициониране
     Font defaultFont = GetFontDefault();
-    float fontSize = 20.0f; // Увеличен шрифт
+    float fontSize = 20.0f; 
     float spacing = 2.0f;
 
-    // Рисуваме текста
     DrawTextBoxed(
         defaultFont,
         rulesText,
@@ -115,7 +110,6 @@ void DrawRules(Screen& currentScreen) {
         RAYWHITE
     );
 
-    // 3. Бутони
     Color CLR_GREEN = { 30, 110, 60, 230 };
     Color CLR_GREEN_H = { 50, 160, 80, 245 };
     Color CLR_RED = { 110, 38, 38, 220 };
