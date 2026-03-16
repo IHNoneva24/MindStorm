@@ -142,5 +142,3 @@ void DrawStartGame(Screen& currentScreen) {
     if (SgDrawButton(logoutBtn, "LOG OUT", mouse, SG_BTN, SG_BTN_HOV))  currentScreen = MAINMENU;
     if (SgDrawButton(exitBtn, "EXIT", mouse, SG_BTN_RED, SG_BTN_REDH)) CloseWindow();
 }
-
-void DrawGame(Screen& currentScreen) { (void)currentScreen; }
