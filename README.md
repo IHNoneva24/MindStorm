@@ -1,8 +1,15 @@
-<h1 align="center" style="color:#2ecc71"><b> MindStorm</b></h1>
+<h1 align="center" style="color:#2ecc71"><b> MindStorm </b></h1>
+
 <div align="center">
-<a href=" rel="noopener">
-<video src="MindStorm/src/assets/video.mp4" autoplay muted loop style="height: 180px"></video>
+  <a href="https://media.tenor.com/tEa4zPLfqAsAAAAi/thoughts-are-not-facts-mtv.gif" target="_blank" rel="noopener">
+    <img 
+      src="https://media.tenor.com/tEa4zPLfqAsAAAAi/thoughts-are-not-facts-mtv.gif" 
+      alt="Thoughts are not facts GIF"
+      width="250">
+  </a>
 </div>
+
+
  
 
 ---
@@ -51,7 +58,8 @@ Mindstorm is an educational game that helps students prepare for tests in an eas
 <img width="50" height="50" src="https://img.icons8.com/?size=100&id=117563&format=png&color=000000" alt="Word logo">
 <img width="50" height="50" src="https://img.icons8.com/?size=100&id=ifP93G7BXUhU&format=png&color=000000" alt="Power Point logo">
 </div>
-# 📁 Documents
+
+## 📁 Documents
 + [Presentation](https://codingburgas-my.sharepoint.com/:p:/g/personal/ihnoneva24_codingburgas_bg/IQAjfq-YemOkSoKGhla3q6dqAZB8ltuXNwb7G9Yv9bs2koQ?e=fL7dSx)
 + [Documentation](https://codingburgas-my.sharepoint.com/:w:/g/personal/ihnoneva24_codingburgas_bg/IQCakWaaKfY_QojfH5Iqmqv9AYiiW663HSL3_exyk6-ipLM?e=T5g9by)
  
@@ -61,7 +69,7 @@ Mindstorm is an educational game that helps students prepare for tests in an eas
  
 | Name | Role | Grade |
 |------|-------|--------|
-| [**Maria Pavlova**](https://github.com/MKPavlova24) | Designer | 🟨 9A |
+| [**Maria Pavlova**](https://github.com/MKPavlova24) | Front-End Developer | 🟨 9A |
 | [**Iveta Noneva**](https://github.com/IHNoneva24) | Scrum Trainer | 🟥 9B |
 | [**Galin Enev**](https://github.com/GKEnev24) | Back-End Developer | 🟥 9B |
 | [**Velin Markov**](https://github.com/VVMarkov24) | Front-End Developer | 🟦 9G |
