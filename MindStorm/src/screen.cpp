@@ -18,5 +18,6 @@ void updateScreen(Screen& currentScreen) {
 	case LOGIN:     DrawLogin(currentScreen);     break;
 	case REGISTER:  DrawRegister(currentScreen);  break;
 	case CLASSROOM: DrawClassroom(currentScreen); break;
+	case RULES:		DrawRules(currentScreen); break;
 	}
 }

@@ -138,7 +138,7 @@ void DrawStartGame(Screen& currentScreen) {
     Rectangle exitBtn = { btnX, startY + 3 * (btnH + gap), btnW, btnH };
 
     if (SgDrawButton(startBtn, "START", mouse, SG_BTN, SG_BTN_HOV))  currentScreen = GAME;
-    if (SgDrawButton(howBtn, "HOW TO PLAY", mouse, SG_BTN, SG_BTN_HOV)) {}
+    if (SgDrawButton(howBtn, "HOW TO PLAY", mouse, SG_BTN, SG_BTN_HOV)) currentScreen = RULES;
     if (SgDrawButton(logoutBtn, "LOG OUT", mouse, SG_BTN, SG_BTN_HOV))  currentScreen = MAINMENU;
     if (SgDrawButton(exitBtn, "EXIT", mouse, SG_BTN_RED, SG_BTN_REDH)) CloseWindow();
 }
