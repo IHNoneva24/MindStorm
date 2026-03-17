@@ -1,6 +1,2 @@
 ﻿  game.cpp
-  rules.cpp
-  Generating Code...
-  MindStorm.vcxproj -> D:\Desktop\rules 2\MindStorm\MindStorm\x64\Debug\MindStorm.exe
-  'pwsh.exe' is not recognized as an internal or external command,
-  operable program or batch file.
+  MindStorm.vcxproj -> D:\MindStorm\MindStorm\x64\Debug\MindStorm.exe
