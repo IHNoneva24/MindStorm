@@ -8,7 +8,8 @@ int main() {
     InitScreens(800, 600);
 
     Screen currentScreen = MAINMENU;
-
+    Image icon = LoadImage("assets/icon.png");
+    SetWindowIcon(icon);
     SetExitKey(0);
 
     while (!WindowShouldClose()) {
@@ -16,9 +17,9 @@ int main() {
         ClearBackground(BLACK);
 
         updateScreen(currentScreen);
-
         EndDrawing();
     }
 
+    UnloadImage(icon);
     CloseWindow();
 }

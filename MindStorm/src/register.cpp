@@ -227,7 +227,7 @@ void DrawRegister(Screen& currentScreen) {
 
     int passLen = (int)strlen(regPassword);
     Color hintCol = (passLen >= 8) ? REG_SUCCESS : REG_HINT;
-    DrawText("Minimum 8 characters", (int)bx + 2, (int)(passRect.y + bh + 8), 14, hintCol);
+    DrawText("Minimum 3 characters", (int)bx + 2, (int)(passRect.y + bh + 8), 14, hintCol);
 
     float btnW = bw * 0.65f;
     float btnH = 48.0f;
@@ -241,8 +241,8 @@ void DrawRegister(Screen& currentScreen) {
             strcpy(regErrorMsg, "Please fill in all fields.");
             regShowError = true;
         }
-        else if ((int)strlen(regPassword) < 8) {
-            strcpy(regErrorMsg, "Password must be at least 8 characters.");
+        else if ((int)strlen(regPassword) < 3) {
+            strcpy(regErrorMsg, "Password must be at least 3 characters.");
             regShowError = true;
         }
         else if (strcmp(regPassword, regConfirm) != 0) {

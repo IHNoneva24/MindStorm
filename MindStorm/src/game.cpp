@@ -94,6 +94,12 @@ static bool  playerMoving = false;
 static float playerSpeed = 160.0f;
 static float playerScale = 0.6f;
 
+bool biology = false;
+bool maths = false;
+bool chemistry = false;
+bool literature = false;
+bool geography = false;
+
 static Rectangle TileToSrc(int id) {
     switch (id) {
     case C:  return { 64,  64,  64, 64 };
@@ -113,6 +119,36 @@ static Rectangle TileToSrc(int id) {
     }
 }
 
+static int NearWhichHouse(float px, float py, float pW, float pH,
+    float offX, float offY, int tileSize) {
+    float probeTop = py - pH * 0.5f;
+    float probeBottom = py + pH * 0.7f;
+    float probeLeft = px - pW * 0.5f;
+    float probeRight = px + pW * 0.5f;
+    float probeMidY = py + pH * 0.1f;
+    float probeMidX = px;
+
+    float probes[8][2] = {
+        { probeLeft,  probeMidY   },
+        { probeRight, probeMidY   },
+        { probeMidX,  probeTop    },
+        { probeMidX,  probeBottom },
+        { probeLeft,  probeTop    },
+        { probeRight, probeTop    },
+        { probeLeft,  probeBottom },
+        { probeRight, probeBottom },
+    };
+
+    for (int i = 0; i < 8; i++) {
+        int gx = (int)((probes[i][0] - offX) / tileSize);
+        int gy = (int)((probes[i][1] - offY) / tileSize);
+        if (gx < 0 || gy < 0 || gx >= MAP_W || gy >= MAP_H) continue;
+        int id = map[gy][gx];
+        if (id >= H1 && id <= K) return id;
+    }
+    return 0;
+}
+
 static bool IsOnIsland(float px, float py, float offX, float offY, int tileSize) {
     int gx = (int)((px - offX) / tileSize);
     int gy = (int)((py - offY) / tileSize);
@@ -129,6 +165,24 @@ static bool IsStructureTile(float px, float py, float offX, float offY, int tile
     return id == K || (id >= H1 && id <= H5) || id == T;
 }
 
+static void DrawEPrompt(float px, float py, float pH) {
+    float pulse = (sinf(GetTime() * 4.0f) + 1.0f) / 2.0f;
+    float boxSize = 32.0f;
+    float bx = px - boxSize / 2.0f;
+    float by = py - pH / 2.0f - boxSize - 12.0f;
+
+    DrawRectangleRounded({ bx - 2, by - 2, boxSize + 4, boxSize + 4 },
+        0.3f, 6, { 255, 255, (unsigned char)(200 + pulse * 55), 255 });
+    DrawRectangleRounded({ bx, by, boxSize, boxSize }, 0.3f, 6, { 0, 0, 0, 200 });
+
+    int fs = 22;
+    int tw = MeasureText("E", fs);
+    DrawText("E", (int)(bx + boxSize / 2 - tw / 2) + 1,
+        (int)(by + boxSize / 2 - fs / 2) + 1, fs, { 0, 0, 0, 150 });
+    DrawText("E", (int)(bx + boxSize / 2 - tw / 2),
+        (int)(by + boxSize / 2 - fs / 2), fs, WHITE);
+}
+
 void DrawGame(Screen& currentScreen) {
     (void)currentScreen;
 
@@ -136,6 +190,12 @@ void DrawGame(Screen& currentScreen) {
         int n = sizeof(assetPaths) / sizeof(assetPaths[0]);
         for (int i = 0; i < n; i++)
             textures[i] = LoadTexture(assetPaths[i]);
+
+        Image charImg = LoadImage("assets/character.png");
+        ImageColorReplace(&charImg, BLACK, { 0, 0, 0, 0 });
+        textures[13] = LoadTextureFromImage(charImg);
+        UnloadImage(charImg);
+
         gmLoaded = true;
     }
 
@@ -149,7 +209,6 @@ void DrawGame(Screen& currentScreen) {
 
     float cx = screenW / 2.0f;
     float cy = screenH / 2.0f;
-
     int   tileSize = 64;
     float offX = cx - MAP_W * tileSize / 2.0f;
     float offY = cy - MAP_H * tileSize / 2.0f;
@@ -228,14 +287,29 @@ void DrawGame(Screen& currentScreen) {
         playerFrame = 0;
     }
 
+    int nearHouse = NearWhichHouse(playerX, playerY, pW, pH, offX, offY, tileSize);
+
+    maths = (nearHouse == H3);
+    chemistry = (nearHouse == H5);
+    geography = (nearHouse == H1);
+    biology = (nearHouse == H2);
+    literature = (nearHouse == H4);
+
+    if (nearHouse != 0 && IsKeyPressed(KEY_E)) {
+        if (nearHouse == K)
+            currentScreen = STARTGAME;
+        else
+            currentScreen = CLASSROOM;
+    }
+
     float treeScale = 0.7f;
     int   tfw = Tr.width / 8;
     float tW = tfw * treeScale;
     float tH = Tr.height * treeScale;
     Rectangle tSrc = { (float)(gmTreeFrame * tfw), 0, (float)tfw, (float)Tr.height };
 
-    float houseW = 196;
-    float houseH = 152;
+    float houseW = 128.0f;
+    float houseH = 128.0f;
     float kingdomW = Ki.width * 0.6f;
     float kingdomH = Ki.height * 0.6f;
 
@@ -260,6 +334,19 @@ void DrawGame(Screen& currentScreen) {
                     { dx, dy, (float)tileSize, (float)tileSize },
                     { 0, 0 }, 0.0f, WHITE);
         }
+
+    Rectangle charSrc = {
+        (float)(playerFrame * FRAME_W),
+        (float)(playerDir * FRAME_H),
+        (float)FRAME_W,
+        (float)FRAME_H
+    };
+    Rectangle charDst = {
+        playerX - pW / 2.0f,
+        playerY - pH / 2.0f,
+        pW, pH
+    };
+    DrawTexturePro(Ch, charSrc, charDst, { 0, 0 }, 0.0f, WHITE);
 
     for (int gy = 0; gy < MAP_H; gy++) {
         for (int gx = 0; gx < MAP_W; gx++) {
@@ -287,7 +374,7 @@ void DrawGame(Screen& currentScreen) {
                 int hi = id - H1;
                 Rectangle dst = { dx + tileSize / 2.0f - houseW / 2.0f,
                                   dy + tileSize - houseH, houseW, houseH };
-                DrawTexturePro(Ho[hi], { 0, 0, 582, 429 }, dst, { 0, 0 }, 0.0f, WHITE);
+                DrawTexturePro(Ho[hi], { 0, 0, (float)Ho[hi].width, (float)Ho[hi].height }, dst, { 0, 0 }, 0.0f, WHITE);
             }
             else if (id == K) {
                 Rectangle dst = { dx + tileSize / 2.0f - kingdomW / 2.0f,
@@ -299,36 +386,7 @@ void DrawGame(Screen& currentScreen) {
         }
     }
 
-    Rectangle charSrc = {
-        (float)(playerFrame * FRAME_W),
-        (float)(playerDir * FRAME_H),
-        (float)FRAME_W,
-        (float)FRAME_H
-    };
-    Rectangle charDst = {
-        playerX - pW / 2.0f,
-        playerY - pH / 2.0f,
-        pW, pH
-    };
-    DrawTexturePro(Ch, charSrc, charDst, { 0, 0 }, 0.0f, WHITE);
+    if (nearHouse != 0) DrawEPrompt(playerX, playerY, pH);
 
-    //SHOW HITBOXES
-    
-    //for (int gy = 0; gy < MAP_H; gy++)
-    //    for (int gx = 0; gx < MAP_W; gx++) {
-    //        int id = map[gy][gx];
-    //        if (id != K && !(id >= H1 && id <= H5) && id != T) continue;
-    //        float dx = offX + gx * tileSize;
-    //        float dy = offY + gy * tileSize;
-    //        DrawRectangleLines((int)dx, (int)dy, tileSize, tileSize, RED);
-    //    }
-
-    //DrawRectangleLines((int)(playerX - pW / 2.0f), (int)(playerY - pH / 2.0f), (int)pW, (int)pH, RED);
-    //DrawCircle((int)(playerX - pW * 0.3f), (int)(playerY + pH * 0.1f), 3, YELLOW);
-    //DrawCircle((int)(playerX + pW * 0.3f), (int)(playerY + pH * 0.1f), 3, YELLOW);
-    //DrawCircle((int)playerX, (int)(playerY - pH * 0.3f), 3, YELLOW);
-    //DrawCircle((int)playerX, (int)(playerY + pH * 0.5f), 3, YELLOW);
-
-    if (IsKeyDown(KEY_ESCAPE))
-        currentScreen = STARTGAME;
+    if (IsKeyDown(KEY_ESCAPE)) currentScreen = STARTGAME;
 }

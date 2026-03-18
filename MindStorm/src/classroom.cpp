@@ -1,0 +1,381 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include "enum.h"
+#include "screens.h"
+#include "screen.h"
+#include "raylib.h"
+#include <stdio.h>
+#include <cstdio>
+#include <string.h>
+#include <stdlib.h>
+#include <time.h>
+
+extern int screenW;
+extern int screenH;
+
+extern bool maths;
+extern bool chemistry;
+extern bool geography;
+extern bool biology;
+extern bool literature;
+
+struct Question {
+    const char* text;
+    const char* options[4];
+    int         correct;
+};
+
+static Question mathsQ[] = {
+    { "What is 12 x 12?",                          {"132", "144", "154", "124" },                     1 },
+    { "What is the square root of 81?",            { "7", "8", "9", "10" },                           2 },
+    { "What is 15% of 200?",                       { "25", "30", "35", "40" },                        1 },
+    { "How many sides does a hexagon have?",       { "5", "6", "7", "8" },                            1 },
+    { "What is 2 to the power of 8?",              {"128", "256", "512", "64" },                      1 },
+    { "What is the value of Pi (2 dp)?",           { "3.12", "3.14", "3.16", "3.18" },                1 },
+    { "What is 7 x 8?",                            { "54", "56", "58", "60" },                        1 },
+    { "What is 100 divided by 4?",                 { "20", "25", "30", "40" },                        1 },
+    { "What is the area of a 5x5 square?",         { "10", "20", "25", "30" },                        2 },
+    { "What is 3 cubed?",                          { "9", "18", "27", "36" },                         2 },
+    { "Sum of angles in a triangle?",              { "90", "180", "270", "360" },                     1 },
+    { "What is 144 divided by 12?",                { "10", "11", "12", "13" },                        2 },
+    { "What is the next prime after 7?",           { "8", "9", "10", "11" },                          3 },
+    { "What is 20% of 500?",                       { "50", "75", "100", "125" },                      2 },
+    { "How many degrees in a right angle?",        { "45", "60", "90", "180" },                       2 },
+};
+
+static Question chemistryQ[] = {
+    { "What is the symbol for Gold?",              { "Go", "Gd", "Au", "Ag" },                        2 },
+    { "What is H2O?",                              { "Oxygen", "Hydrogen", "Water", "Salt" },         2 },
+    { "How many protons does Carbon have?",        { "4", "6", "8", "12" },                           1 },
+    { "Atomic number of Oxygen?",                  { "6", "7", "8", "9" },                            2 },
+    { "What is NaCl?",                             { "Sugar", "Salt", "Acid", "Base" },               1 },
+    { "What gas do plants absorb?",                { "Oxygen", "Nitrogen", "CO2", "Argon" },          2 },
+    { "What is the symbol for Iron?",              { "Ir", "In", "Fe", "Fr" },                        2 },
+    { "What is the pH of pure water?",             { "5", "6", "7", "8" },                            2 },
+    { "Which gas makes up most of air?",           { "Oxygen", "CO2", "Nitrogen", "Argon" },          2 },
+    { "What is the symbol for Sodium?",            { "So", "Sd", "Sn", "Na" },                        3 },
+    { "What is the lightest element?",             { "Helium", "Hydrogen", "Lithium", "Carbon" },     1 },
+    { "Chemical formula for salt?",                { "NaOH", "NaCl", "Na2O", "NaF" },                 1 },
+    { "Elements in the periodic table?",           { "108", "112", "118", "124" },                    2 },
+    { "What is the symbol for Potassium?",         { "Po", "Pt", "K", "Ks" },                         2 },
+    { "What is dry ice made of?",                  { "Frozen water", "Frozen CO2", "Frozen N2", "Frozen O2" }, 1 },
+};
+
+static Question geographyQ[] = {
+    { "What is the capital of France?",            { "Lyon", "Paris", "Marseille", "Nice" },          1 },
+    { "What is the longest river?",                { "Amazon", "Mississippi", "Nile", "Yangtze" },    2 },
+    { "What is the largest continent?",            { "Africa", "Americas", "Asia", "Europe" },        2 },
+    { "Most populated country?",                   { "USA", "India", "China", "Russia" },             2 },
+    { "How many continents are there?",            { "5", "6", "7", "8" },                            2 },
+    { "What is the capital of Japan?",             { "Osaka", "Seoul", "Beijing", "Tokyo" },          3 },
+    { "What ocean is the largest?",                { "Atlantic", "Indian", "Arctic", "Pacific" },     3 },
+    { "What is the capital of Australia?",         { "Sydney", "Melbourne", "Canberra", "Perth" },    2 },
+    { "Which country has the Amazon?",             { "Argentina", "Colombia", "Brazil", "Peru" },     2 },
+    { "What is the smallest country?",             { "Monaco", "Nauru", "Vatican", "Tuvalu" },        2 },
+    { "What is the capital of Brazil?",            { "Sao Paulo", "Rio", "Brasilia", "Salvador" },    2 },
+    { "What is the tallest mountain?",             { "K2", "Kangchenjunga", "Everest", "Lhotse" },    2 },
+    { "What is the largest desert?",               { "Sahara", "Arabian", "Antarctic", "Gobi" },      2 },
+    { "Where is the Eiffel Tower?",                { "Italy", "Spain", "France", "Belgium" },         2 },
+    { "What is the capital of Canada?",            { "Toronto", "Vancouver", "Montreal", "Ottawa" },  3 },
+};
+
+static Question biologyQ[] = {
+    { "Bones in the adult body?",                  { "196", "206", "216", "226" },                    1 },
+    { "Powerhouse of the cell?",                   { "Nucleus", "Ribosome", "Mitochondria", "Golgi"}, 2 },
+    { "Universal blood donor type?",               { "A", "B", "AB", "O" },                           3 },
+    { "Chambers in the heart?",                    { "2", "3", "4", "5" },                            2 },
+    { "What is the largest organ?",                { "Heart", "Brain", "Liver", "Skin" },             3 },
+    { "What carries oxygen in blood?",             { "Plasma", "Platelets", "Red cells", "White cells" }, 2 },
+    { "Human chromosome count?",                   { "23", "44", "46", "48" },                        2 },
+    { "What is the study of plants?",              { "Zoology", "Botany", "Ecology", "Geology" },     1 },
+    { "What organ produces insulin?",              { "Liver", "Kidney", "Pancreas", "Stomach" },      2 },
+    { "Smallest bone in the body?",                { "Stapes", "Malleus", "Incus", "Femur" },         0 },
+    { "How many teeth does an adult have?",        { "28", "30", "32", "34" },                        2 },
+    { "Scientific name for humans?",               { "Homo habilis", "Homo sapiens", "Homo erectus", "Homo neanderthal" }, 1 },
+    { "Time for blood to circulate?",              { "15 sec", "30 sec", "1 min", "2 min" },          2 },
+    { "Fluid part of blood?",                      { "Serum", "Plasma", "Lymph", "Bile" },            1 },
+    { "Which organ filters blood?",                { "Heart", "Liver", "Kidneys", "Lungs" },          2 },
+};
+
+static Question literatureQ[] = {
+    { "Who wrote Romeo and Juliet?",               { "Dickens", "Shakespeare", "Austen", "Chaucer" }, 1 },
+    { "Who wrote 1984?",                           { "Huxley", "Orwell", "Kafka", "Tolkien" },        1 },
+    { "First Harry Potter book?",                  { "Chamber of Secrets", "Philosopher's Stone", "Prisoner of Azkaban", "Goblet of Fire" }, 1 },
+    { "Who wrote The Odyssey?",                    { "Virgil", "Sophocles", "Homer", "Plato" },       2 },
+    { "Who wrote Pride and Prejudice?",            { "Bronte", "Austen", "Eliot", "Shelley" },        1 },
+    { "Who wrote The Great Gatsby?",               { "Hemingway", "Fitzgerald", "Faulkner", "Steinbeck" }, 1 },
+    { "Language of Don Quixote?",                  { "Portuguese", "French", "Spanish", "Italian" },  2 },
+    { "Who wrote Hamlet?",                         { "Marlowe", "Jonson", "Shakespeare", "Milton" },  2 },
+    { "Who wrote Moby Dick?",                      { "Twain", "Melville", "Poe", "Hawthorne" },       1 },
+    { "Who wrote The Divine Comedy?",              { "Petrarch", "Dante", "Boccaccio", "Virgil" },    1 },
+    { "Who wrote Frankenstein?",                   { "Austen", "Shelley", "Bronte", "Stoker" },       1 },
+    { "Who wrote The Canterbury Tales?",           { "Shakespeare", "Milton", "Chaucer", "Donne" },   2 },
+    { "Who wrote Dracula?",                        { "Poe", "Stoker", "Shelley", "Wilde" },           1 },
+    { "Who wrote War and Peace?",                  { "Dostoevsky", "Chekhov", "Tolstoy", "Pushkin" }, 2 },
+    { "Who wrote The Iliad?",                      { "Virgil", "Sophocles", "Plato", "Homer" },       3 },
+};
+
+#define MAX_Q 15
+
+static Question* clsQuestions = nullptr;
+static int       clsOrder[MAX_Q];
+static int       clsPlayerAnswers[MAX_Q];
+static int       clsCurrent = 0;
+static int       clsCorrect = 0;
+static int       clsWrong = 0;
+static int       clsSelected = -1;
+static bool      clsAnswered = false;
+static bool      clsShowScore = false;
+static bool      clsInited = false;
+static int       clsScoreScroll = 0;
+
+static Texture2D clsBg;
+static bool      clsBgLoaded = false;
+
+static void ShuffleOrder() {
+    for (int i = 0; i < MAX_Q; i++) clsOrder[i] = i;
+    for (int i = MAX_Q - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        int tmp = clsOrder[i]; clsOrder[i] = clsOrder[j]; clsOrder[j] = tmp;
+    }
+}
+
+static void InitClassroom() {
+    srand((unsigned int)time(nullptr));
+    if (maths)      clsQuestions = mathsQ;
+    else if (chemistry)  clsQuestions = chemistryQ;
+    else if (geography)  clsQuestions = geographyQ;
+    else if (biology)    clsQuestions = biologyQ;
+    else if (literature) clsQuestions = literatureQ;
+    else                 clsQuestions = mathsQ;
+
+    ShuffleOrder();
+    clsCurrent = 0;
+    clsCorrect = 0;
+    clsWrong = 0;
+    clsSelected = -1;
+    clsAnswered = false;
+    clsShowScore = false;
+    clsScoreScroll = 0;
+    clsInited = true;
+    for (int i = 0; i < MAX_Q; i++) clsPlayerAnswers[i] = -1;
+}
+
+static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Color col) {
+    char buf[512];
+    strncpy(buf, text, 511);
+    buf[511] = '\0';
+    char line[512] = "";
+    char word[128] = "";
+    int  lineY = y;
+    int  i = 0;
+    while (true) {
+        char c = buf[i];
+        if (c == ' ' || c == '\0') {
+            char test[512];
+            sprintf_s(test, sizeof(test), "%s%s", line, word);
+            if (MeasureText(test, fs) > maxW && strlen(line) > 0) {
+                DrawText(line, x, lineY, fs, col);
+                lineY += fs + 4;
+                strncpy(line, word, 511);
+            }
+            else {
+                strncpy(line, test, 511);
+            }
+            if (c == ' ') strncat(line, " ", 510);
+            word[0] = '\0';
+            if (c == '\0') break;
+        }
+        else {
+            int len = (int)strlen(word);
+            word[len] = c; word[len + 1] = '\0';
+        }
+        i++;
+    }
+    if (strlen(line) > 0)
+        DrawText(line, x, lineY, fs, col);
+}
+
+void DrawClassroom(Screen& currentScreen) {
+    if (!clsBgLoaded) {
+        clsBg = LoadTexture("assets/classroom-background.png");
+        clsBgLoaded = true;
+    }
+    if (!clsInited) InitClassroom();
+
+    float cx = screenW / 2.0f;
+    float cy = screenH / 2.0f;
+
+    DrawTexturePro(clsBg,
+        { 0, 0, (float)clsBg.width, (float)clsBg.height },
+        { 0, 0, (float)screenW, (float)screenH },
+        { 0, 0 }, 0.0f, WHITE);
+
+    float bbX = screenW * 0.04f;
+    float bbY = screenH * 0.10f;
+    float bbW = screenW * 0.58f;
+    float bbH = screenH * 0.38f;
+
+    float sbX = screenW * 0.60f;
+    float sbY = screenH * 0.50f;
+    float sbW = screenW * 0.32f;
+    float sbH = screenH * 0.33f;
+
+    if (clsShowScore) {
+        float panW = screenW * 0.80f;
+        float panH = screenH * 0.88f;
+        float panX = cx - panW / 2.0f;
+        float panY = cy - panH / 2.0f;
+
+        DrawRectangle(0, 0, screenW, screenH, { 0, 0, 0, 160 });
+        DrawRectangleRounded({ panX - 2, panY - 2, panW + 4, panH + 4 }, 0.12f, 8, { 80, 160, 80, 255 });
+        DrawRectangleRounded({ panX, panY, panW, panH }, 0.12f, 8, { 15, 35, 15, 235 });
+
+        const char* title = "RESULTS";
+        DrawText(title, (int)(cx - MeasureText(title, 36) / 2), (int)(panY + 16), 36, WHITE);
+
+        char summary[64];
+        sprintf_s(summary, sizeof(summary), "Correct: %d / %d     Wrong: %d / %d", clsCorrect, MAX_Q, clsWrong, MAX_Q);
+        DrawText(summary, (int)(cx - MeasureText(summary, 20) / 2), (int)(panY + 60), 20,
+            clsCorrect >= MAX_Q / 2 ? Color{ 100,230,100,255 } : Color{ 230,100,100,255 });
+
+        DrawRectangle((int)(panX + 10), (int)(panY + 88), (int)(panW - 20), 2, { 60, 100, 60, 200 });
+
+        float listY = panY + 100;
+        float listH = panH - 170;
+        float itemH = 72.0f;
+        float totalH = MAX_Q * itemH;
+        float maxScroll = totalH > listH ? totalH - listH : 0;
+
+        clsScoreScroll -= (int)(GetMouseWheelMove() * 30);
+        if (clsScoreScroll < 0) clsScoreScroll = 0;
+        if (clsScoreScroll > (int)maxScroll) clsScoreScroll = (int)maxScroll;
+
+        BeginScissorMode((int)(panX + 10), (int)listY, (int)(panW - 20), (int)listH);
+        for (int i = 0; i < MAX_Q; i++) {
+            Question& q = clsQuestions[clsOrder[i]];
+            int playerAns = clsPlayerAnswers[i];
+            bool correct = (playerAns == q.correct);
+            float iy = listY + i * itemH - clsScoreScroll;
+
+            Color rowCol = correct ? Color{ 25, 70, 25, 200 } : Color{ 70, 20, 20, 200 };
+            Color border = correct ? Color{ 60, 160, 60, 255 } : Color{ 160, 60, 60, 255 };
+            DrawRectangleRounded({ panX + 10, iy - 2, panW - 20, itemH - 2 }, 0.15f, 6, border);
+            DrawRectangleRounded({ panX + 12, iy, panW - 24, itemH - 6 }, 0.15f, 6, rowCol);
+
+            char qLabel[8];
+            sprintf_s(qLabel, sizeof(qLabel), "Q%d", i + 1);
+            DrawText(qLabel, (int)(panX + 20), (int)(iy + 6), 16,
+                correct ? Color{ 120,230,120,255 } : Color{ 230,120,120,255 });
+            DrawWrappedText(q.text, (int)(panX + 58), (int)(iy + 6), (int)(panW - 80), 16, WHITE);
+
+            char ansLine[256];
+            if (!correct && playerAns >= 0)
+                sprintf_s(ansLine, sizeof(ansLine), "Your: %s   Correct: %s", q.options[playerAns], q.options[q.correct]);
+            else if (correct)
+                sprintf_s(ansLine, sizeof(ansLine), "Correct: %s", q.options[q.correct]);
+            else
+                sprintf_s(ansLine, sizeof(ansLine), "Skipped   Correct: %s", q.options[q.correct]);
+            DrawText(ansLine, (int)(panX + 58), (int)(iy + 28), 14,
+                correct ? Color{ 160,240,160,220 } : Color{ 240,160,160,220 });
+        }
+        EndScissorMode();
+
+        DrawText("Scroll to review", (int)(cx - MeasureText("Scroll to review", 14) / 2),
+            (int)(panY + panH - 58), 14, { 160, 180, 160, 180 });
+
+        float btnW = 180.0f, btnH = 44.0f;
+        Rectangle backBtn = { cx - btnW / 2.0f, panY + panH - 46, btnW, btnH };
+        Vector2 mouse = GetMousePosition();
+        bool hover = CheckCollisionPointRec(mouse, backBtn);
+        DrawRectangleRounded(backBtn, 0.3f, 8, hover ? Color{ 56,140,66,255 } : Color{ 34,95,42,245 });
+        const char* backTxt = "BACK TO MAP";
+        DrawText(backTxt, (int)(cx - MeasureText(backTxt, 20) / 2), (int)(backBtn.y + 12), 20, WHITE);
+
+        if ((hover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) || IsKeyPressed(KEY_ESCAPE)) {
+            clsInited = false;
+            currentScreen = GAME;
+        }
+        return;
+    }
+
+    Question& q = clsQuestions[clsOrder[clsCurrent]];
+    Vector2 mouse = GetMousePosition();
+
+    char qNum[32];
+    sprintf_s(qNum, sizeof(qNum), "Question %d / %d", clsCurrent + 1, MAX_Q);
+    DrawText(qNum, (int)(bbX + bbW / 2 - MeasureText(qNum, 16) / 2), (int)(bbY + 45), 16, { 180, 230, 180, 220 });
+
+    DrawWrappedText(q.text, (int)(bbX + 50), (int)(bbY + 70), (int)(bbW - 100), 18,
+        { 240, 240, 200, 255 });
+
+    if (clsAnswered) {
+        const char* msg = (clsSelected == q.correct) ? "Correct!" : "Wrong!";
+        Color msgCol = (clsSelected == q.correct) ? Color{ 100,255,100,255 } : Color{ 255,120,120,255 };
+        DrawText(msg, (int)(bbX + bbW / 2 - MeasureText(msg, 28) / 2),
+            (int)(bbY + bbH - 70), 28, msgCol);
+
+        if (clsSelected != q.correct) {
+            char cl[128];
+            sprintf_s(cl, sizeof(cl), "Answer: %s", q.options[q.correct]);
+            DrawText(cl, (int)(bbX + bbW / 2 - MeasureText(cl, 18) / 2),
+                (int)(bbY + bbH - 36), 18, { 180, 255, 180, 255 });
+        }
+
+        const char* nextTxt = (clsCurrent + 1 < MAX_Q) ? "ENTER - Next" : "ENTER - Results";
+        DrawText(nextTxt, (int)(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2),
+            (int)(bbY + bbH - 12), 16, { 200, 200, 160, 200 });
+
+        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
+            clsCurrent++;
+            clsSelected = -1;
+            clsAnswered = false;
+            if (clsCurrent >= MAX_Q) clsShowScore = true;
+        }
+    }
+
+    float btnW = sbW * 0.48f;
+    float btnH = sbH * 0.44f;
+    float gapX = sbW * 0.04f;
+    float gapY = sbH * 0.08f;
+
+    for (int i = 0; i < 4; i++) {
+        int col = i % 2;
+        int row = i / 2;
+        float bx = sbX + col * (btnW + gapX);
+        float by = sbY + row * (btnH + gapY);
+        Rectangle btn = { bx, by, btnW, btnH };
+
+        Color bgCol = { 20, 80, 30, 200 };
+        if (clsAnswered) {
+            if (i == q.correct)        bgCol = { 30, 160, 40, 230 };
+            else if (i == clsSelected) bgCol = { 160, 30, 30, 230 };
+        }
+        else if (CheckCollisionPointRec(mouse, btn)) {
+            bgCol = { 40, 130, 50, 230 };
+        }
+
+        DrawRectangleRounded({ bx - 2, by - 2, btnW + 4, btnH + 4 }, 0.2f, 6, { 60, 120, 60, 180 });
+        DrawRectangleRounded(btn, 0.2f, 6, bgCol);
+
+        int fs = 14;
+        DrawWrappedText(q.options[i], (int)(bx + 10), (int)(by + btnH / 2 - fs), (int)(btnW - 20), fs,
+            (clsAnswered && i == q.correct) ? Color{ 200,255,200,255 } : Color{ 240,240,200,255 });
+
+        if (!clsAnswered && CheckCollisionPointRec(mouse, btn) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
+            clsSelected = i;
+            clsAnswered = true;
+            clsPlayerAnswers[clsCurrent] = i;
+            if (i == q.correct) clsCorrect++;
+            else                clsWrong++;
+        }
+    }
+
+    char scoreBar[64];
+    sprintf_s(scoreBar, sizeof(scoreBar), "Correct: %d   Wrong: %d", clsCorrect, clsWrong);
+    DrawText(scoreBar, 10, screenH - 26, 17, { 60, 40, 20, 220 });
+
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        clsInited = false;
+        currentScreen = GAME;
+    }
+}

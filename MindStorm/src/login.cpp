@@ -276,5 +276,3 @@ void DrawLogin(Screen& currentScreen) {
         currentScreen = MAINMENU;
     }
 }
-
-void DrawClassroom(Screen& currentScreen) { (void)currentScreen; }
