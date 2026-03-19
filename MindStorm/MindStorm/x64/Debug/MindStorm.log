@@ -1,1 +1,21 @@
-﻿  MindStorm.vcxproj -> D:\MindStorm\MindStorm\x64\Debug\MindStorm.exe
+﻿  classroom.cpp
+  game.cpp
+  mainMenu.cpp
+  MindStorm.cpp
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\game.cpp(169,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  register.cpp
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\register.cpp(189,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\register.cpp(288,21): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+  rules.cpp
+  screen.cpp
+  login.cpp
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\login.cpp(181,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
+  startGame.cpp
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\startGame.cpp(65,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\startGame.cpp(66,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+  Generating Code...
+  LINK : C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\x64\Debug\MindStorm.exe not found or not built by the last incremental link; performing full link
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+  MindStorm.vcxproj -> C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\x64\Debug\MindStorm.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
