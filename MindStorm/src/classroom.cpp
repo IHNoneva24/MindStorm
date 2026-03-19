@@ -9,6 +9,14 @@
 #include <stdlib.h>
 #include <time.h>
 
+struct WrongEntry { const char* text; const char* options[4]; int correct; int playerAnswer; };
+WrongEntry wrongAnswers[5][15];
+int        wrongCounts[5] = { 0, 0, 0, 0, 0 };
+bool       subjectTested[5] = { false, false, false, false, false };
+
+#define NUM_SUBJECTS 5
+#define MAX_WRONG    15
+
 extern int screenW;
 extern int screenH;
 
@@ -324,6 +332,23 @@ void DrawClassroom(Screen& currentScreen) {
         const char* nextTxt = (clsCurrent + 1 < MAX_Q) ? "ENTER - Next" : "ENTER - Results";
         DrawText(nextTxt, (int)(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2),
             (int)(bbY + bbH - 12), 16, { 200, 200, 160, 200 });
+
+        int subIdx = maths ? 0 : chemistry ? 1 : geography ? 2 : biology ? 3 : 4;
+        subjectTested[subIdx] = true;
+        wrongCounts[subIdx] = 0;
+        for (int i = 0; i < MAX_Q; i++) {
+            if (clsPlayerAnswers[i] != clsQuestions[clsOrder[i]].correct) {
+                int wi = wrongCounts[subIdx];
+                if (wi < MAX_WRONG) {
+                    wrongAnswers[subIdx][wi].text = clsQuestions[clsOrder[i]].text;
+                    wrongAnswers[subIdx][wi].correct = clsQuestions[clsOrder[i]].correct;
+                    wrongAnswers[subIdx][wi].playerAnswer = clsPlayerAnswers[i];
+                    for (int o = 0; o < 4; o++)
+                        wrongAnswers[subIdx][wi].options[o] = clsQuestions[clsOrder[i]].options[o];
+                    wrongCounts[subIdx]++;
+                }
+            }
+        }
 
         if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
             clsCurrent++;

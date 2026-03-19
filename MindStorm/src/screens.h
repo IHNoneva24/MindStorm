@@ -8,3 +8,4 @@ void DrawRegister(Screen& currentScreen);
 void DrawClassroom(Screen& currentScreen);
 void DrawStartGame(Screen& StartGame);
 void DrawRules(Screen& currentScreen);
+void DrawKingdom(Screen& currentScreen);

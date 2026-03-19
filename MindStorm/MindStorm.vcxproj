@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="src\classroom.cpp" />
     <ClCompile Include="src\game.cpp" />
+    <ClCompile Include="src\kingdom.cpp" />
     <ClCompile Include="src\mainMenu.cpp" />
     <ClCompile Include="src\MindStorm.cpp" />
     <ClCompile Include="src\register.cpp" />

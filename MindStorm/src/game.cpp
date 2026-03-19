@@ -297,7 +297,7 @@ void DrawGame(Screen& currentScreen) {
 
     if (nearHouse != 0 && IsKeyPressed(KEY_E)) {
         if (nearHouse == K)
-            currentScreen = STARTGAME;
+            currentScreen = KINGDOM;
         else
             currentScreen = CLASSROOM;
     }

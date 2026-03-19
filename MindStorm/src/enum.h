@@ -7,5 +7,6 @@ enum Screen{
 	REGISTER,
 	CLASSROOM,
 	STARTGAME,
-	RULES
+	RULES,
+	KINGDOM
 };
