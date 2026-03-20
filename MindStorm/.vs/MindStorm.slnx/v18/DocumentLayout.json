@@ -68,7 +68,7 @@
               "RelativeDocumentMoniker": "src\\kingdom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeToolTip": "src\\kingdom.cpp",
-              "ViewState": "AgIAAO8AAAAAAAAAAAAAwAQBAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAIkBAAAAAAAAAAAQwJIBAABEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-19T19:53:12.205Z",
               "IsPinned": true,
@@ -85,8 +85,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-18T19:08:51.888Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",

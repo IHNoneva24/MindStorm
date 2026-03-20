@@ -258,6 +258,153 @@ void DrawKingdom(Screen& currentScreen) {
 
         WrongEntry& we = wrongAnswers[kSubject][kHwOrder[kHwCurrent]];
 
-        
+        char qNum[64];
+        sprintf_s(qNum, sizeof(qNum), "%s Q%d/%d", subjectNames[kSubject], kHwCurrent + 1, kHwCount);
+        DrawText(qNum, (int)(leftX + 4), (int)(leftY + 2), 11, { 60,80,40,200 });
+
+        DrawWrappedText(we.text, (int)(leftX + 6), (int)(leftY + 18), (int)(pageW - 12), 14,
+            { 30,30,30,255 });
+
+        if (kHwAnswered) {
+            const char* msg = (kHwSelected == we.correct) ? "Correct!" : "Wrong!";
+            Color msgCol = (kHwSelected == we.correct) ? Color{ 60,140,60,255 } : Color{ 180,60,40,255 };
+            DrawText(msg, (int)(leftX + 6), (int)(leftY + pageH - 56), 14, msgCol);
+            if (kHwSelected != we.correct) {
+                char cl[128];
+                sprintf_s(cl, sizeof(cl), "Ans: %s", we.options[we.correct]);
+                DrawWrappedText(cl, (int)(leftX + 6), (int)(leftY + pageH - 38), (int)(pageW - 12), 11, { 60,140,60,255 });
+            }
+            const char* nxt = (kHwCurrent + 1 < kHwCount) ? "ENTER-Next" : "ENTER-Finish";
+            DrawText(nxt, (int)(leftX + 6), (int)(leftY + pageH - 20), 11, { 80,80,60,200 });
+
+            if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
+                kHwCurrent++;
+                kHwSelected = -1;
+                kHwAnswered = false;
+                if (kHwCurrent >= kHwCount) {
+                    kHwDone = true;
+                    WrongEntry temp[MAX_WRONG];
+                    int newCount = 0;
+                    for (int i = 0; i < kHwCount; i++)
+                        if (!kHwResults[i])
+                            temp[newCount++] = wrongAnswers[kSubject][kHwOrder[i]];
+                    wrongCounts[kSubject] = newCount;
+                    for (int i = 0; i < newCount; i++)
+                        wrongAnswers[kSubject][i] = temp[i];
+                }
+            }
+        }
+
+        float abtnW = (pageW - 4.0f) / 2.0f;
+        float abtnH = pageH * 0.20f;
+        float agapX = 4.0f;
+        float agapY = pageH * 0.03f;
+        float astartY = rightY + 6;
+
+        for (int i = 0; i < 4; i++) {
+            int col = i % 2, row = i / 2;
+            float bx = rightX + col * (abtnW + agapX);
+            float by = astartY + row * (abtnH + agapY);
+            Rectangle btn = { bx, by, abtnW, abtnH };
+
+            Color bgCol = { 200,220,180,200 };
+            if (kHwAnswered) {
+                if (i == we.correct)       bgCol = { 60,160,60,230 };
+                else if (i == kHwSelected) bgCol = { 180,60,40,230 };
+            }
+            else if (CheckCollisionPointRec(mouse, btn)) {
+                bgCol = { 180,210,150,230 };
+            }
+
+            DrawRectangleRounded({ bx - 2, by - 2, abtnW + 4, abtnH + 4 }, 0.2f, 6, { 100,120,60,140 });
+            DrawRectangleRounded(btn, 0.2f, 6, bgCol);
+            DrawWrappedText(we.options[i], (int)(bx + 5), (int)(by + 6),
+                (int)(abtnW - 10), 11,
+                (kHwAnswered && i == we.correct) ? Color{ 255,255,255,255 } : Color{ 30,30,30,255 });
+
+            if (!kHwAnswered && CheckCollisionPointRec(mouse, btn) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
+                kHwSelected = i;
+                kHwAnswered = true;
+                kHwResults[kHwCurrent] = (i == we.correct);
+                if (i == we.correct) kHwCorrect++;
+                else                 kHwWrong++;
+            }
+        }
+
+        char scoreBar[48];
+        sprintf_s(scoreBar, sizeof(scoreBar), "Correct: %d  Wrong: %d", kHwCorrect, kHwWrong);
+        DrawText(scoreBar, (int)(rightX + 2), (int)(rightY + pageH - 12), 10, { 80,80,60,180 });
+
+        if (IsKeyPressed(KEY_ESCAPE)) kState = KS_SUBJECT_SELECT;
+        return;
+    }
+
+    if (kState == KS_REVISE) {
+        const char* title = "Revise";
+        DrawText(title, (int)(leftX + pageW / 2 - MeasureText(title, 14) / 2),
+            (int)(leftY + 2), 14, { 60,80,40,255 });
+
+        float rbtnH = 24.0f;
+        float rgap = 3.5f;
+        float rstartY = leftY + 20;
+
+        for (int i = 0; i < NUM_SUBJECTS; i++) {
+            Rectangle btn = { btnBX, rstartY + i * (rbtnH + rgap), btnW, rbtnH };
+            if (DrawKBtn(btn, subjectNames[i], mouse, { 60,100,40,210 }, { 80,140,50,255 })) {
+                kSubject = i;
+                kRevScroll = 0;
+                kState = KS_REVISE_SUBJECT;
+            }
+        }
+
+        const char* tip = "Pick a subject to study!";
+        DrawWrappedText(tip, (int)(rightX + 8), (int)(rightY + 8), (int)(pageW - 16), 13, { 60,80,40,200 });
+
+        Rectangle backBtn = { btnBX, leftY + pageH - 34, btnW, 22 };
+        if (DrawKBtn(backBtn, "BACK", mouse, { 120,80,20,200 }, { 160,110,30,240 }))
+            kState = KS_MAIN;
+
+        if (IsKeyPressed(KEY_ESCAPE)) kState = KS_MAIN;
+        return;
+    }
+
+    if (kState == KS_REVISE_SUBJECT) {
+        DrawText(subjectNames[kSubject],
+            (int)(leftX + pageW / 2 - MeasureText(subjectNames[kSubject], 13) / 2),
+            (int)(leftY + 2), 13, { 60,80,40,255 });
+
+        kRevScroll -= (int)(GetMouseWheelMove() * 18);
+        if (kRevScroll < 0) kRevScroll = 0;
+
+        float lineH = 18.0f;
+        float spacing = lineH * 3.2f;
+        float totalH = 4 * spacing;
+        float maxScroll = totalH > pageH ? totalH - pageH : 0;
+        if (kRevScroll > (int)maxScroll) kRevScroll = (int)maxScroll;
+
+        BeginScissorMode((int)leftX, (int)(leftY + 18), (int)(pageW * 2 + 20), (int)(pageH - 28));
+
+        for (int i = 0; i < 4; i++) {
+            float y = leftY + 22 + i * spacing - kRevScroll;
+            DrawWrappedText(subjectLessons[kSubject][i],
+                (int)(leftX + 10), (int)y, (int)(pageW - 18), 10, { 30,40,20,255 });
+        }
+        for (int i = 4; i < 8; i++) {
+            float y = leftY + 22 + (i - 4) * spacing - kRevScroll;
+            DrawWrappedText(subjectLessons[kSubject][i],
+                (int)(rightX + 10), (int)y, (int)(pageW - 18), 10, { 30,40,20,255 });
+        }
+
+        EndScissorMode();
+
+        DrawText("Scroll", (int)(rightX + pageW - MeasureText("Scroll", 9) - 4),
+            (int)(leftY + pageH - 12), 9, { 100,120,80,160 });
+
+        Rectangle backBtn = { btnBX, leftY + pageH - 34, btnW, 22 };
+        if (DrawKBtn(backBtn, "BACK", mouse, { 120,80,20,200 }, { 160,110,30,240 }))
+            kState = KS_REVISE;
+
+        if (IsKeyPressed(KEY_ESCAPE)) kState = KS_REVISE;
+        return;
     }
 }
