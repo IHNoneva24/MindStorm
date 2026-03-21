@@ -32,6 +32,24 @@ struct Question {
     int         correct;
 };
 
+// --- GRADING LOGIC FUNCTIONS ---
+static const char* GetGrade(int correct) {
+    if (correct >= 14) return "A";
+    if (correct >= 11) return "B";
+    if (correct >= 8)  return "C";
+    if (correct >= 5)  return "D";
+    return "F";
+}
+
+static Color GetGradeColor(const char* grade) {
+    if (grade[0] == 'A') return GOLD;
+    if (grade[0] == 'B') return LIME;
+    if (grade[0] == 'C') return YELLOW;
+    if (grade[0] == 'D') return ORANGE;
+    return RED;
+}
+
+// --- QUESTIONS DATA ---
 static Question mathsQ[] = {
     { "What is 12 x 12?",                          {"132", "144", "154", "124" },                     1 },
     { "What is the square root of 81?",            { "7", "8", "9", "10" },                           2 },
@@ -218,86 +236,94 @@ void DrawClassroom(Screen& currentScreen) {
         { 0, 0, (float)screenW, (float)screenH },
         { 0, 0 }, 0.0f, WHITE);
 
-    float bbX = screenW * 0.04f;
-    float bbY = screenH * 0.10f;
-    float bbW = screenW * 0.58f;
-    float bbH = screenH * 0.38f;
-
-    float sbX = screenW * 0.60f;
-    float sbY = screenH * 0.50f;
-    float sbW = screenW * 0.32f;
-    float sbH = screenH * 0.33f;
-
     if (clsShowScore) {
-        float panW = screenW * 0.80f;
-        float panH = screenH * 0.88f;
+        float panW = screenW * 0.85f;
+        float panH = screenH * 0.90f;
         float panX = cx - panW / 2.0f;
         float panY = cy - panH / 2.0f;
 
-        DrawRectangle(0, 0, screenW, screenH, { 0, 0, 0, 160 });
-        DrawRectangleRounded({ panX - 2, panY - 2, panW + 4, panH + 4 }, 0.12f, 8, { 80, 160, 80, 255 });
-        DrawRectangleRounded({ panX, panY, panW, panH }, 0.12f, 8, { 15, 35, 15, 235 });
+        // Background Overlay
+        DrawRectangle(0, 0, screenW, screenH, { 0, 0, 0, 200 });
 
-        const char* title = "RESULTS";
-        DrawText(title, (int)(cx - MeasureText(title, 36) / 2), (int)(panY + 16), 36, WHITE);
+        // Outer Panel Styling
+        DrawRectangleRounded({ panX - 4, panY - 4, panW + 8, panH + 8 }, 0.1f, 8, { 80, 140, 80, 255 }); // Border
+        DrawRectangleRounded({ panX, panY, panW, panH }, 0.1f, 8, { 25, 35, 25, 245 }); // Main Glass
 
-        char summary[64];
-        sprintf_s(summary, sizeof(summary), "Correct: %d / %d     Wrong: %d / %d", clsCorrect, MAX_Q, clsWrong, MAX_Q);
-        DrawText(summary, (int)(cx - MeasureText(summary, 20) / 2), (int)(panY + 60), 20,
-            clsCorrect >= MAX_Q / 2 ? Color{ 100,230,100,255 } : Color{ 230,100,100,255 });
+        // Header
+        const char* title = "ACADEMIC RESULTS";
+        DrawText(title, (int)(cx - MeasureText(title, 28) / 2), (int)(panY + 25), 28, { 200, 255, 200, 255 });
 
-        DrawRectangle((int)(panX + 10), (int)(panY + 88), (int)(panW - 20), 2, { 60, 100, 60, 200 });
+        // --- NEW GRADE STAMP DESIGN ---
+        const char* gradeStr = GetGrade(clsCorrect);
+        Color gCol = GetGradeColor(gradeStr);
 
-        float listY = panY + 100;
-        float listH = panH - 170;
-        float itemH = 72.0f;
+        // Circular Grade Backdrop
+        DrawCircleV({ panX + 120, panY + 115 }, 70, { 40, 65, 40, 255 });
+        DrawCircleLines((int)(panX + 120), (int)(panY + 115), 70, gCol);
+        DrawCircleLines((int)(panX + 120), (int)(panY + 115), 66, Fade(gCol, 0.3f));
+
+        DrawText("GRADE", (int)(panX + 120 - MeasureText("GRADE", 18) / 2), (int)(panY + 65), 18, LIGHTGRAY);
+        DrawText(gradeStr, (int)(panX + 120 - MeasureText(gradeStr, 70) / 2), (int)(panY + 85), 70, gCol);
+
+        // Score Statistics Block
+        char correctStr[32], wrongStr[32];
+        sprintf_s(correctStr, "Correct: %d / %d", clsCorrect, MAX_Q);
+        sprintf_s(wrongStr, "Errors: %d", clsWrong);
+
+        DrawText(correctStr, (int)(panX + 220), (int)(panY + 90), 22, LIME);
+        DrawText(wrongStr, (int)(panX + 220), (int)(panY + 125), 22, RED);
+
+        // Divider
+        DrawRectangle((int)(panX + 40), (int)(panY + 195), (int)(panW - 80), 2, { 100, 150, 100, 100 });
+
+        // Scrollable Question List
+        float listY = panY + 215;
+        float listH = panH - 300;
+        float itemH = 85.0f;
         float totalH = MAX_Q * itemH;
         float maxScroll = totalH > listH ? totalH - listH : 0;
 
-        clsScoreScroll -= (int)(GetMouseWheelMove() * 30);
+        clsScoreScroll -= (int)(GetMouseWheelMove() * 40);
         if (clsScoreScroll < 0) clsScoreScroll = 0;
         if (clsScoreScroll > (int)maxScroll) clsScoreScroll = (int)maxScroll;
 
-        BeginScissorMode((int)(panX + 10), (int)listY, (int)(panW - 20), (int)listH);
+        BeginScissorMode((int)(panX + 20), (int)listY, (int)(panW - 40), (int)listH);
         for (int i = 0; i < MAX_Q; i++) {
             Question& q = clsQuestions[clsOrder[i]];
             int playerAns = clsPlayerAnswers[i];
             bool correct = (playerAns == q.correct);
             float iy = listY + i * itemH - clsScoreScroll;
 
-            Color rowCol = correct ? Color{ 25, 70, 25, 200 } : Color{ 70, 20, 20, 200 };
-            Color border = correct ? Color{ 60, 160, 60, 255 } : Color{ 160, 60, 60, 255 };
-            DrawRectangleRounded({ panX + 10, iy - 2, panW - 20, itemH - 2 }, 0.15f, 6, border);
-            DrawRectangleRounded({ panX + 12, iy, panW - 24, itemH - 6 }, 0.15f, 6, rowCol);
+            // Question Card Background
+            DrawRectangleRounded({ panX + 40, iy, panW - 80, itemH - 10 }, 0.15f, 6, correct ? Color{ 35, 75, 35, 180 } : Color{ 75, 35, 35, 180 });
+            DrawRectangleLinesEx({ panX + 40, iy, panW - 80, itemH - 10 }, 1, correct ? Color{ 100, 220, 100, 100 } : Color{ 220, 100, 100, 100 });
 
-            char qLabel[8];
-            sprintf_s(qLabel, sizeof(qLabel), "Q%d", i + 1);
-            DrawText(qLabel, (int)(panX + 20), (int)(iy + 6), 16,
-                correct ? Color{ 120,230,120,255 } : Color{ 230,120,120,255 });
-            DrawWrappedText(q.text, (int)(panX + 58), (int)(iy + 6), (int)(panW - 80), 16, WHITE);
+            char qNumLabel[16];
+            sprintf_s(qNumLabel, "Q%d:", i + 1);
+            DrawText(qNumLabel, (int)(panX + 55), (int)(iy + 15), 18, correct ? LIME : RED);
 
-            char ansLine[256];
-            if (!correct && playerAns >= 0)
-                sprintf_s(ansLine, sizeof(ansLine), "Your: %s   Correct: %s", q.options[playerAns], q.options[q.correct]);
-            else if (correct)
-                sprintf_s(ansLine, sizeof(ansLine), "Correct: %s", q.options[q.correct]);
-            else
-                sprintf_s(ansLine, sizeof(ansLine), "Skipped   Correct: %s", q.options[q.correct]);
-            DrawText(ansLine, (int)(panX + 58), (int)(iy + 28), 14,
-                correct ? Color{ 160,240,160,220 } : Color{ 240,160,160,220 });
+            DrawWrappedText(q.text, (int)(panX + 105), (int)(iy + 15), (int)(panW - 160), 16, WHITE);
+
+            char resTxt[256];
+            if (correct) sprintf_s(resTxt, "PASS: %s", q.options[q.correct]);
+            else if (playerAns < 0) sprintf_s(resTxt, "SKIPPED! Correct: %s", q.options[q.correct]);
+            else sprintf_s(resTxt, "FAIL: Your '%s' -> Correct '%s'", q.options[playerAns], q.options[q.correct]);
+
+            DrawText(resTxt, (int)(panX + 105), (int)(iy + 53), 15, correct ? Color{ 160, 255, 160, 200 } : Color{ 255, 160, 160, 200 });
         }
         EndScissorMode();
 
-        DrawText("Scroll to review", (int)(cx - MeasureText("Scroll to review", 14) / 2),
-            (int)(panY + panH - 58), 14, { 160, 180, 160, 180 });
-
-        float btnW = 180.0f, btnH = 44.0f;
-        Rectangle backBtn = { cx - btnW / 2.0f, panY + panH - 46, btnW, btnH };
+        // Continue Button
+        float btnW = 240.0f, btnH = 55.0f;
+        Rectangle backBtn = { cx - btnW / 2.0f, panY + panH - 75, btnW, btnH };
         Vector2 mouse = GetMousePosition();
         bool hover = CheckCollisionPointRec(mouse, backBtn);
-        DrawRectangleRounded(backBtn, 0.3f, 8, hover ? Color{ 56,140,66,255 } : Color{ 34,95,42,245 });
-        const char* backTxt = "BACK TO MAP";
-        DrawText(backTxt, (int)(cx - MeasureText(backTxt, 20) / 2), (int)(backBtn.y + 12), 20, WHITE);
+
+        DrawRectangleRounded(backBtn, 0.4f, 8, hover ? Color{ 70, 200, 90, 255 } : Color{ 50, 150, 60, 255 });
+        DrawRectangleLinesEx(backBtn, 2, WHITE);
+
+        const char* backTxt = "RETURN TO MAP";
+        DrawText(backTxt, (int)(cx - MeasureText(backTxt, 22) / 2), (int)(backBtn.y + 16), 22, WHITE);
 
         if ((hover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) || IsKeyPressed(KEY_ESCAPE)) {
             clsInited = false;
@@ -306,6 +332,12 @@ void DrawClassroom(Screen& currentScreen) {
         return;
     }
 
+    // --- MAIN QUIZ RENDERING (KEEP EXISTING LOGIC) ---
+    float bbX = screenW * 0.04f, bbY = screenH * 0.10f;
+    float bbW = screenW * 0.58f, bbH = screenH * 0.38f;
+    float sbX = screenW * 0.60f, sbY = screenH * 0.50f;
+    float sbW = screenW * 0.32f, sbH = screenH * 0.33f;
+
     Question& q = clsQuestions[clsOrder[clsCurrent]];
     Vector2 mouse = GetMousePosition();
 
@@ -313,38 +345,34 @@ void DrawClassroom(Screen& currentScreen) {
     sprintf_s(qNum, sizeof(qNum), "Question %d / %d", clsCurrent + 1, MAX_Q);
     DrawText(qNum, (int)(bbX + bbW / 2 - MeasureText(qNum, 16) / 2), (int)(bbY + 45), 16, { 180, 230, 180, 220 });
 
-    DrawWrappedText(q.text, (int)(bbX + 50), (int)(bbY + 70), (int)(bbW - 100), 18,
-        { 240, 240, 200, 255 });
+    DrawWrappedText(q.text, (int)(bbX + 50), (int)(bbY + 70), (int)(bbW - 100), 18, { 240, 240, 200, 255 });
 
     if (clsAnswered) {
-        const char* msg = (clsSelected == q.correct) ? "Correct!" : "Wrong!";
+        const char* msg = (clsSelected == q.correct) ? "CORRECT!" : "WRONG!";
         Color msgCol = (clsSelected == q.correct) ? Color{ 100,255,100,255 } : Color{ 255,120,120,255 };
-        DrawText(msg, (int)(bbX + bbW / 2 - MeasureText(msg, 28) / 2),
-            (int)(bbY + bbH - 70), 28, msgCol);
+        DrawText(msg, (int)(bbX + bbW / 2 - MeasureText(msg, 32) / 2), (int)(bbY + bbH - 75), 32, msgCol);
 
         if (clsSelected != q.correct) {
             char cl[128];
-            sprintf_s(cl, sizeof(cl), "Answer: %s", q.options[q.correct]);
-            DrawText(cl, (int)(bbX + bbW / 2 - MeasureText(cl, 18) / 2),
-                (int)(bbY + bbH - 36), 18, { 180, 255, 180, 255 });
+            sprintf_s(cl, sizeof(cl), "Correct Answer: %s", q.options[q.correct]);
+            DrawText(cl, (int)(bbX + bbW / 2 - MeasureText(cl, 18) / 2), (int)(bbY + bbH - 36), 18, { 180, 255, 180, 255 });
         }
 
-        const char* nextTxt = (clsCurrent + 1 < MAX_Q) ? "ENTER - Next" : "ENTER - Results";
-        DrawText(nextTxt, (int)(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2),
-            (int)(bbY + bbH - 12), 16, { 200, 200, 160, 200 });
+        const char* nextTxt = (clsCurrent + 1 < MAX_Q) ? "Press [ENTER] for Next" : "Press [ENTER] for Results";
+        DrawText(nextTxt, (int)(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2), (int)(bbY + bbH - 12), 16, { 200, 200, 160, 200 });
 
+        // Update Global records for Kingdom Revision
         int subIdx = maths ? 0 : chemistry ? 1 : geography ? 2 : biology ? 3 : 4;
         subjectTested[subIdx] = true;
         wrongCounts[subIdx] = 0;
-        for (int i = 0; i < MAX_Q; i++) {
-            if (clsPlayerAnswers[i] != clsQuestions[clsOrder[i]].correct) {
+        for (int i = 0; i <= clsCurrent; i++) {
+            if (clsPlayerAnswers[i] != clsQuestions[clsOrder[i]].correct && clsPlayerAnswers[i] != -1) {
                 int wi = wrongCounts[subIdx];
                 if (wi < MAX_WRONG) {
                     wrongAnswers[subIdx][wi].text = clsQuestions[clsOrder[i]].text;
                     wrongAnswers[subIdx][wi].correct = clsQuestions[clsOrder[i]].correct;
                     wrongAnswers[subIdx][wi].playerAnswer = clsPlayerAnswers[i];
-                    for (int o = 0; o < 4; o++)
-                        wrongAnswers[subIdx][wi].options[o] = clsQuestions[clsOrder[i]].options[o];
+                    for (int o = 0; o < 4; o++) wrongAnswers[subIdx][wi].options[o] = clsQuestions[clsOrder[i]].options[o];
                     wrongCounts[subIdx]++;
                 }
             }
@@ -358,16 +386,13 @@ void DrawClassroom(Screen& currentScreen) {
         }
     }
 
-    float btnW = sbW * 0.48f;
-    float btnH = sbH * 0.44f;
-    float gapX = sbW * 0.04f;
-    float gapY = sbH * 0.08f;
+    // Answer Buttons
+    float btnW = sbW * 0.48f, btnH = sbH * 0.44f;
+    float gapX = sbW * 0.04f, gapY = sbH * 0.08f;
 
     for (int i = 0; i < 4; i++) {
-        int col = i % 2;
-        int row = i / 2;
-        float bx = sbX + col * (btnW + gapX);
-        float by = sbY + row * (btnH + gapY);
+        int col = i % 2, row = i / 2;
+        float bx = sbX + col * (btnW + gapX), by = sbY + row * (btnH + gapY);
         Rectangle btn = { bx, by, btnW, btnH };
 
         Color bgCol = { 20, 80, 30, 200 };
@@ -377,6 +402,12 @@ void DrawClassroom(Screen& currentScreen) {
         }
         else if (CheckCollisionPointRec(mouse, btn)) {
             bgCol = { 40, 130, 50, 230 };
+            if (IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
+                clsSelected = i;
+                clsAnswered = true;
+                clsPlayerAnswers[clsCurrent] = i;
+                if (i == q.correct) clsCorrect++; else clsWrong++;
+            }
         }
 
         DrawRectangleRounded({ bx - 2, by - 2, btnW + 4, btnH + 4 }, 0.2f, 6, { 60, 120, 60, 180 });
@@ -384,23 +415,6 @@ void DrawClassroom(Screen& currentScreen) {
 
         int fs = 14;
         DrawWrappedText(q.options[i], (int)(bx + 10), (int)(by + btnH / 2 - fs), (int)(btnW - 20), fs,
-            (clsAnswered && i == q.correct) ? Color{ 200,255,200,255 } : Color{ 240,240,200,255 });
-
-        if (!clsAnswered && CheckCollisionPointRec(mouse, btn) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
-            clsSelected = i;
-            clsAnswered = true;
-            clsPlayerAnswers[clsCurrent] = i;
-            if (i == q.correct) clsCorrect++;
-            else                clsWrong++;
-        }
-    }
-
-    char scoreBar[64];
-    sprintf_s(scoreBar, sizeof(scoreBar), "Correct: %d   Wrong: %d", clsCorrect, clsWrong);
-    DrawText(scoreBar, 10, screenH - 26, 17, { 60, 40, 20, 220 });
-
-    if (IsKeyPressed(KEY_ESCAPE)) {
-        clsInited = false;
-        currentScreen = GAME;
+            (clsAnswered && i == q.correct) ? Color{ 200,255,200,255 } : WHITE);
     }
 }
