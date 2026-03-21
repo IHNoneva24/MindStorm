@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include <stdio.h>
 #include <string.h>
+#include <sodium.h>
 
 extern int screenW;
 extern int screenH;
@@ -24,23 +25,13 @@ static Texture2D regLamp;
 static Texture2D regClassroom;
 static bool regTexturesLoaded = false;
 
-static unsigned int RegFNV1a(const char* str) {
-    unsigned int hash = 2166136261u;
-    while (*str) {
-        hash ^= (unsigned char)(*str++);
-        hash *= 16777619u;
-    }
-    return hash;
-}
-
 static bool UserExists(const char* username) {
     FILE* f = fopen("users.txt", "r");
     if (!f) return false;
-    char line[128];
+    char line[256];
     while (fgets(line, sizeof(line), f)) {
         char storedUser[32] = "";
-        unsigned int storedHash = 0;
-        if (sscanf(line, "%31[^,],%u", storedUser, &storedHash) == 2) {
+        if (sscanf(line, "%31[^,]", storedUser) == 1) {
             if (strcmp(storedUser, username) == 0) {
                 fclose(f);
                 return true;
@@ -52,9 +43,18 @@ static bool UserExists(const char* username) {
 }
 
 static bool SaveUser(const char* username, const char* password) {
+    if (sodium_init() < 0) return false;
+
+    char hash[crypto_pwhash_STRBYTES];
+    if (crypto_pwhash_str(
+        hash, password, strlen(password),
+        crypto_pwhash_OPSLIMIT_INTERACTIVE,
+        crypto_pwhash_MEMLIMIT_INTERACTIVE) != 0)
+        return false;
+
     FILE* f = fopen("users.txt", "a");
     if (!f) return false;
-    fprintf(f, "%s,%u\n", username, RegFNV1a(password));
+    fprintf(f, "%s,%s\n", username, hash);
     fclose(f);
     return true;
 }
@@ -83,14 +83,12 @@ static void RegDrawPixelText(const char* text, int x, int y, int fs, Color col) 
 static void RegDrawInputBox(Rectangle rect, const char* label, char* buffer,
     int maxLen, bool focused, bool isPassword)
 {
-    if (focused) {
+    if (focused)
         DrawRectangleRounded({ rect.x - 3, rect.y - 3, rect.width + 6, rect.height + 6 },
             0.22f, 8, { 68, 200, 80, 60 });
-    }
 
     Color border = focused ? REG_INPUT_FOC : REG_INPUT_UNF;
-    Rectangle borderRect = { rect.x - 2, rect.y - 2, rect.width + 4, rect.height + 4 };
-    DrawRectangleRounded(borderRect, 0.2f, 8, border);
+    DrawRectangleRounded({ rect.x - 2, rect.y - 2, rect.width + 4, rect.height + 4 }, 0.2f, 8, border);
     DrawRectangleRounded(rect, 0.2f, 8, REG_INPUT);
 
     int labelFs = 17;
@@ -108,10 +106,7 @@ static void RegDrawInputBox(Rectangle rect, const char* label, char* buffer,
     }
 
     int fs = 22;
-    DrawText(display,
-        (int)rect.x + 14,
-        (int)(rect.y + rect.height / 2 - fs / 2),
-        fs, REG_WHITE);
+    DrawText(display, (int)rect.x + 14, (int)(rect.y + rect.height / 2 - fs / 2), fs, REG_WHITE);
 
     if (focused && (int)(GetTime() * 2) % 2 == 0) {
         int curX = (int)rect.x + 14 + MeasureText(display, fs);
@@ -138,14 +133,11 @@ static bool RegDrawButton(Rectangle rect, const char* text, Vector2 mouse,
     bool isHover = CheckCollisionPointRec(mouse, rect);
     bool isDown = isHover && IsMouseButtonDown(MOUSE_LEFT_BUTTON);
 
-    DrawRectangleRounded({ rect.x + 3, rect.y + 4, rect.width, rect.height },
-        0.22f, 10, { 0, 0, 0, 120 });
+    DrawRectangleRounded({ rect.x + 3, rect.y + 4, rect.width, rect.height }, 0.22f, 10, { 0,0,0,120 });
     DrawRectangleRounded(rect, 0.22f, 10, isHover ? hov : normal);
-    DrawRectangleRounded({ rect.x + 4, rect.y + 3, rect.width - 8, rect.height / 3.5f },
-        0.3f, 6, { 255, 255, 255, 20 });
+    DrawRectangleRounded({ rect.x + 4, rect.y + 3, rect.width - 8, rect.height / 3.5f }, 0.3f, 6, { 255,255,255,20 });
 
-    int fs = 22;
-    int tw = MeasureText(text, fs);
+    int fs = 22, tw = MeasureText(text, fs);
     RegDrawPixelText(text,
         (int)(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
         (int)(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
@@ -163,56 +155,46 @@ void DrawRegister(Screen& currentScreen) {
     }
 
     Vector2 mouse = GetMousePosition();
-    float rightCenterX = screenW * 0.75f;
+    float   rightCenterX = screenW * 0.75f;
 
     DrawRectangle(0, 0, screenW / 2, screenH, REG_BG_LEFT);
-
-    Rectangle classroomSrc = { 0, 0, (float)regClassroom.width, (float)regClassroom.height };
-    Rectangle classroomDst = { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH };
-    DrawTexturePro(regClassroom, classroomSrc, classroomDst, Vector2{ 0, 0 }, 0.0f, WHITE);
-    DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0, 0, 0, 100 });
+    DrawTexturePro(regClassroom,
+        { 0, 0, (float)regClassroom.width, (float)regClassroom.height },
+        { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH },
+        { 0, 0 }, 0.0f, WHITE);
+    DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0,0,0,100 });
 
     float brainH = screenH * 0.55f;
     float brainW = brainH * ((float)regBrain.width / regBrain.height);
     float brainX = (screenW / 2.0f - brainW) / 2.0f;
     float brainY = screenH - brainH;
+    DrawTexturePro(regBrain,
+        { 0, 0, (float)regBrain.width, (float)regBrain.height },
+        { brainX, brainY, brainW, brainH }, { 0,0 }, 0.0f, WHITE);
 
-    Rectangle brainSrc = { 0, 0, (float)regBrain.width, (float)regBrain.height };
-    Rectangle brainDst = { brainX, brainY, brainW, brainH };
-    DrawTexturePro(regBrain, brainSrc, brainDst, Vector2{ 0, 0 }, 0.0f, WHITE);
-
+    float pulse = (sinf(GetTime() * 3.0f) + 1.0f) / 2.0f;
+    unsigned char br = (unsigned char)(180 + pulse * 75);
     float lampH = brainH * 0.65f;
     float lampW = lampH * ((float)regLamp.width / regLamp.height);
     float lampX = brainX + brainW * 0.5f - lampW * 0.5f;
     float lampY = brainY - lampH * 0.85f;
-
-    float pulse = (sinf(GetTime() * 3.0f) + 1.0f) / 2.0f;
-    unsigned char brightness = (unsigned char)(180 + pulse * 75);
-
-    Rectangle lampSrc = { 0, 0, (float)regLamp.width, (float)regLamp.height };
-    Rectangle lampDst = { lampX, lampY, lampW, lampH };
-    DrawTexturePro(regLamp, lampSrc, lampDst, Vector2{ 0, 0 }, 0.0f,
-        Color{ brightness, brightness, brightness, 255 });
+    DrawTexturePro(regLamp,
+        { 0, 0, (float)regLamp.width, (float)regLamp.height },
+        { lampX, lampY, lampW, lampH }, { 0,0 }, 0.0f, Color{ br, br, br, 255 });
 
     const char* title = "SIGN UP";
-    int titleFs = 48;
-    int titleW = MeasureText(title, titleFs);
-    RegDrawPixelText(title,
-        (int)(rightCenterX - titleW / 2),
-        (int)(screenH * 0.05f),
-        titleFs, REG_WHITE);
-
-    DrawRectangle((int)(screenW * 0.55f),
-        (int)(screenH * 0.05f + titleFs + 8),
+    int titleFs = 48, titleW = MeasureText(title, titleFs);
+    RegDrawPixelText(title, (int)(rightCenterX - titleW / 2), (int)(screenH * 0.05f), titleFs, REG_WHITE);
+    DrawRectangle((int)(screenW * 0.55f), (int)(screenH * 0.05f + titleFs + 8),
         (int)(screenW * 0.38f), 3, REG_PANEL_B);
 
     float bw = screenW * 0.32f;
     float bh = 46.0f;
     float bx = rightCenterX - bw / 2.0f;
 
-    Rectangle userRect = { bx, screenH * 0.22f,          bw, bh };
-    Rectangle passRect = { bx, userRect.y + bh + 30.0f,  bw, bh };
-    Rectangle confirmRect = { bx, passRect.y + bh + 50.0f,  bw, bh };
+    Rectangle userRect = { bx, screenH * 0.22f,             bw, bh };
+    Rectangle passRect = { bx, userRect.y + bh + 30.0f,     bw, bh };
+    Rectangle confirmRect = { bx, passRect.y + bh + 50.0f,     bw, bh };
 
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
         if (CheckCollisionPointRec(mouse, userRect))    regFocus = 0;
@@ -226,11 +208,11 @@ void DrawRegister(Screen& currentScreen) {
     RegDrawInputBox(confirmRect, "CONFIRM PASSWORD", regConfirm, 32, regFocus == 2, true);
 
     int passLen = (int)strlen(regPassword);
-    Color hintCol = (passLen >= 8) ? REG_SUCCESS : REG_HINT;
-    DrawText("Minimum 3 characters", (int)bx + 2, (int)(passRect.y + bh + 8), 14, hintCol);
+    DrawText("Minimum 3 characters", (int)bx + 2, (int)(passRect.y + bh + 8), 14,
+        passLen >= 3 ? REG_SUCCESS : REG_HINT);
 
-    float btnW = bw * 0.65f;
-    float btnH = 48.0f;
+    float    btnW = bw * 0.65f;
+    float    btnH = 48.0f;
     Rectangle signupBtn = { rightCenterX - btnW / 2.0f, confirmRect.y + bh + 30, btnW, btnH };
 
     if (RegDrawButton(signupBtn, "SIGN UP", mouse, REG_BTN, REG_BTN_HOV)) {
@@ -266,28 +248,22 @@ void DrawRegister(Screen& currentScreen) {
         }
     }
 
-    if (IsKeyPressed(KEY_ENTER) && regFocus < 2)
-        regFocus++;
+    if (IsKeyPressed(KEY_ENTER) && regFocus < 2) regFocus++;
 
     if (regShowError) {
         int efw = MeasureText(regErrorMsg, 17);
-        DrawText(regErrorMsg,
-            (int)(rightCenterX - efw / 2),
-            (int)(signupBtn.y + btnH + 10),
-            17, REG_ERR);
+        DrawText(regErrorMsg, (int)(rightCenterX - efw / 2),
+            (int)(signupBtn.y + btnH + 10), 17, REG_ERR);
     }
     if (regShowSuccess) {
         int sfw = MeasureText(regSuccessMsg, 17);
-        DrawText(regSuccessMsg,
-            (int)(rightCenterX - sfw / 2),
-            (int)(signupBtn.y + btnH + 10),
-            17, REG_SUCCESS);
+        DrawText(regSuccessMsg, (int)(rightCenterX - sfw / 2),
+            (int)(signupBtn.y + btnH + 10), 17, REG_SUCCESS);
     }
 
-    float backW = bw * 0.45f;
-    float msgOffset = (regShowError || regShowSuccess) ? 46 : 32;
-    Rectangle backBtn = { rightCenterX - backW / 2.0f,
-                          signupBtn.y + btnH + msgOffset, backW, 42 };
+    float    backW = bw * 0.45f;
+    float    msgOffset = (regShowError || regShowSuccess) ? 46 : 32;
+    Rectangle backBtn = { rightCenterX - backW / 2.0f, signupBtn.y + btnH + msgOffset, backW, 42 };
 
     if (RegDrawButton(backBtn, "BACK", mouse, REG_BTN_RED, REG_BTN_REDH)) {
         regUsername[0] = '\0';

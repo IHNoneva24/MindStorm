@@ -22,7 +22,6 @@ struct WrongEntry {
     int playerAnswer;
 };
 
-// These must match the definitions in classroom.cpp
 extern WrongEntry wrongAnswers[5][15];
 extern int        wrongCounts[5];
 extern bool       subjectTested[5];
@@ -31,7 +30,6 @@ static const char* subjectNames[NUM_SUBJECTS] = {
     "Mathematics", "Chemistry", "Geography", "Biology", "Literature"
 };
 
-// --- GRADE CALCULATION ---
 static const char* GetGrade(int wrongCount) {
     int score = 15 - wrongCount;
     if (score >= 14) return "A";
@@ -49,7 +47,6 @@ static Color GetGradeColor(const char* grade) {
     return RED;
 }
 
-// FULL LESSON DATA PRESERVED
 static const char* subjectLessons[NUM_SUBJECTS][8] = {
     { "12x12=144, 7x8=56, 9x9=81.", "2^8=256, 3^3=27, 5^2=25.", "15% of 200=30.", "Triangle=180. Right=90.", "Hexagon=6. Pentagon=5.", "Pi=3.14. Area=sidexside.", "100/4=25, 144/12=12.", "Primes:2,3,5,7,11,13." },
     { "Gold=Au, Iron=Fe, Na=Sodium.", "Water=H2O. Salt=NaCl.", "Carbon=6 protons. O=8.", "pH:Water=7. Acid<7,Base>7.", "Air:78%N,21%O,1%Ar.", "Plants absorb CO2,release O2.", "Lightest=Hydrogen.", "Periodic table=118 elements." },
@@ -155,7 +152,6 @@ void DrawKingdom(Screen& currentScreen) {
     Vector2 mouse = GetMousePosition();
     DrawTexturePro(kgBg, { 0, 0, (float)kgBg.width, (float)kgBg.height }, { 0, 0, (float)screenW, (float)screenH }, { 0, 0 }, 0.0f, WHITE);
 
-    // --- MAIN MENU (SIGN BOX) ---
     if (kState == KS_MAIN) {
         float bW = 140.0f; float bH = 22.0f;
         float bX = (screenW / 2.0f) - (bW / 2.0f);
@@ -174,21 +170,29 @@ void DrawKingdom(Screen& currentScreen) {
     float btnW = pageW * 0.9f;
     float btnX = leftX + (pageW - btnW) / 2.0f;
 
-    // --- GRADES SECTION (REPORT CARD) ---
     if (kState == KS_GRADES) {
         DrawText("REPORT CARD", (int)(leftX + pageW / 2 - 40), (int)leftY + 5, 14, { 40,50,90,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             float y = leftY + 45 + (i * 30);
             DrawText(subjectNames[i], (int)leftX + 10, (int)y, 11, { 30,30,30,255 });
 
-            // This fix ensures grades appear if tested
             if (subjectTested[i]) {
                 const char* g = GetGrade(wrongCounts[i]);
-                DrawText(g, (int)(leftX + pageW - 35), (int)y, 12, GetGradeColor(g));
+                Color gradeCol = GetGradeColor(g);
+
+                // Colored circle behind the grade
+                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 12, gradeCol);
+                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 10, { (unsigned char)(gradeCol.r / 2), (unsigned char)(gradeCol.g / 2), (unsigned char)(gradeCol.b / 2), 255 });
+                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 9, gradeCol);
+
+                int tw = MeasureText(g, 12);
+                DrawText(g, (int)(leftX + pageW - 22 - tw / 2), (int)(y + 1), 12, WHITE);
             }
             else {
-                DrawText("No Record", (int)(leftX + pageW - 65), (int)y, 9, LIGHTGRAY);
+                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 9, { 180,180,180,200 });
+                DrawText("-", (int)(leftX + pageW - 25), (int)(y + 1), 12, WHITE);
             }
+
             DrawLine((int)leftX + 5, (int)y + 20, (int)(leftX + pageW - 5), (int)y + 20, { 0,0,0,25 });
         }
 
@@ -199,7 +203,6 @@ void DrawKingdom(Screen& currentScreen) {
         if (IsKeyPressed(KEY_ESCAPE)) kState = KS_MAIN;
     }
 
-    // --- SUBJECT SELECTION ---
     if (kState == KS_SUBJECT_SELECT) {
         DrawText("CHOOSE SUBJECT", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 12, { 60,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
@@ -211,7 +214,6 @@ void DrawKingdom(Screen& currentScreen) {
         if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "BACK", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_MAIN;
     }
 
-    // --- HOMEWORK GAMEPLAY ---
     if (kState == KS_HOMEWORK) {
         if (kHwDone) {
             DrawText("HOMEWORK DONE!", (int)(leftX + pageW / 2 - 50), (int)leftY + 30, 15, { 40,80,30,255 });
@@ -232,7 +234,7 @@ void DrawKingdom(Screen& currentScreen) {
                     if (i == we.correct) kHwCorrect++; else kHwWrong++;
                 }
             }
-            if (kHwAnswered && IsKeyPressed(KEY_ENTER)) {
+            if (kHwAnswered && IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
                 kHwCurrent++; kHwSelected = -1; kHwAnswered = false;
                 if (kHwCurrent >= kHwCount) {
                     kHwDone = true;
@@ -244,7 +246,6 @@ void DrawKingdom(Screen& currentScreen) {
         }
     }
 
-    // --- REVISION SECTION ---
     if (kState == KS_REVISE) {
         DrawText("REVISION CENTER", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 13, { 40,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
