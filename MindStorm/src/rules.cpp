@@ -95,7 +95,7 @@ void DrawRules(Screen& currentScreen) {
         "3. USE W, A, S, D TO WALK.\n"
         "4. ENTER A CLASS BY\n CLICKING E.\n"
         "5. SEE YOUR SCOREBOARD AND HOMEWORK IN YOUR KINGDOM. \n"
-        "6. TO GO BACK TO PRESS ESC";
+        "6. TO GO BACK PRESS ESC";
 
     Font defaultFont = GetFontDefault();
     float fontSize = 20.0f; 
