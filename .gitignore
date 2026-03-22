@@ -18,6 +18,10 @@ ipch/
 *.lib
 *.dll
 *.exe
+!vendor/**/*.lib
+!vendor/**/*.dll
+!vendor/**/*.h
+!vendor/**/*.hpp
 *.obj
 *.idb
 Thumbs.db
@@ -28,3 +32,4 @@ Desktop.ini
 *.lastbuildstate
 *.unsuccessfulbuild
 BuildLog.htm
+users.txt
