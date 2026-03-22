@@ -61,7 +61,7 @@ Mindstorm is an educational game that helps students prepare for tests in an eas
 
 ## 📁 Documents
 + [Presentation](https://codingburgas-my.sharepoint.com/:p:/g/personal/ihnoneva24_codingburgas_bg/IQDxNegdaOTrRJjqdbxE-O2gAVyDnqdeVmyVrgj4gRoA6W4?e=t6EwFO)
-+ [Documentation](https://codingburgas-my.sharepoint.com/:w:/g/personal/ihnoneva24_codingburgas_bg/IQAs6cLmXbQ8Tac-sEqlKanLAVaFxwtQsMPF-eaAJtQof0E?e=hBJWfi)
++ [Documentation](https://codingburgas-my.sharepoint.com/:w:/g/personal/ihnoneva24_codingburgas_bg/IQAs6cLmXbQ8Tac-sEqlKanLAVaFxwtQsMPF-eaAJtQof0E?e=qzSPb6)
  
  
 
