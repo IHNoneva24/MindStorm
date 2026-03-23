@@ -1,0 +1,104 @@
+What is 12 x 12?
+132
+144
+154
+124
+1
+
+What is the square root of 81?
+7
+8
+9
+10
+2
+
+What is 15% of 200?
+25
+30
+35
+40
+1
+
+How many sides does a hexagon have?
+5
+6
+7
+8
+1
+
+What is 2 to the power of 8?
+128
+256
+512
+64
+1
+
+What is the value of Pi (2 dp)?
+3.12
+3.14
+3.16
+3.18
+1
+
+What is 7 x 8?
+54
+56
+58
+60
+1
+
+What is 100 divided by 4?
+20
+25
+30
+40
+1
+
+What is the area of a 5x5 square?
+10
+20
+25
+30
+2
+
+What is 3 cubed?
+9
+18
+27
+36
+2
+
+Sum of angles in a triangle?
+90
+180
+270
+360
+1
+
+What is 144 divided by 12?
+10
+11
+12
+13
+2
+
+What is the next prime after 7?
+8
+9
+10
+11
+3
+
+What is 20% of 500?
+50
+75
+100
+125
+2
+
+How many degrees in a right angle?
+45
+60
+90
+180
+2

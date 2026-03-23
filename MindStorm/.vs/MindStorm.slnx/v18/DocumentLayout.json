@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\MindStorm\\MindStorm\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -37,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,17 +50,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "kingdom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeDocumentMoniker": "src\\kingdom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeToolTip": "src\\kingdom.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAB4BAAAAAAAAAAAiwC0BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-19T19:53:12.205Z",
               "IsPinned": true,
@@ -68,13 +68,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 0,
               "Title": "classroom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeDocumentMoniker": "src\\classroom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeToolTip": "src\\classroom.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAMwAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-18T19:08:51.888Z",
               "IsPinned": true,
@@ -82,7 +82,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "startGame.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\startGame.cpp",
               "RelativeDocumentMoniker": "src\\startGame.cpp",
@@ -90,12 +90,11 @@
               "RelativeToolTip": "src\\startGame.cpp",
               "ViewState": "AgIAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:14.201Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T15:41:14.201Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "register.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\register.cpp",
               "RelativeDocumentMoniker": "src\\register.cpp",
@@ -103,12 +102,11 @@
               "RelativeToolTip": "src\\register.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:06.358Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T15:41:06.358Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "MindStorm.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp",
               "RelativeDocumentMoniker": "src\\MindStorm.cpp",
@@ -116,12 +114,11 @@
               "RelativeToolTip": "src\\MindStorm.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:03.777Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T15:41:03.777Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "mainMenu.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\mainMenu.cpp",
               "RelativeDocumentMoniker": "src\\mainMenu.cpp",
@@ -129,12 +126,11 @@
               "RelativeToolTip": "src\\mainMenu.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:00.703Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T15:41:00.703Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "login.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\login.cpp",
               "RelativeDocumentMoniker": "src\\login.cpp",
@@ -142,12 +138,11 @@
               "RelativeToolTip": "src\\login.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAMcAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:26:41.871Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T15:26:41.871Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "rules.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\rules.cpp",
               "RelativeDocumentMoniker": "src\\rules.cpp",
@@ -155,12 +150,11 @@
               "RelativeToolTip": "src\\rules.cpp",
               "ViewState": "AgIAAEsAAAAAAAAAAADgvxUAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-16T18:36:15.647Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-16T18:36:15.647Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "screen.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\screen.cpp",
               "RelativeDocumentMoniker": "src\\screen.cpp",
@@ -168,12 +162,11 @@
               "RelativeToolTip": "src\\screen.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-12T19:23:00.862Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-12T19:23:00.862Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "game.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\game.cpp",
               "RelativeDocumentMoniker": "src\\game.cpp",
@@ -181,8 +174,7 @@
               "RelativeToolTip": "src\\game.cpp",
               "ViewState": "AgIAAK0AAAAAAAAAAAAjwMEAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-16T16:27:44.057Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-16T16:27:44.057Z"
             }
           ]
         }

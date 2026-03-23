@@ -13,17 +13,14 @@
 extern int screenW;
 extern int screenH;
 
-static int testWrongCounts[5] = { 0, 0, 0, 0, 0 };
-static bool countsInitialized = false;
-
 #define NUM_SUBJECTS 5
 #define MAX_WRONG    15
 
 struct WrongEntry {
-    const char* text;
-    const char* options[4];
-    int correct;
-    int playerAnswer;
+    char text[256];
+    char options[4][128];
+    int  correct;
+    int  playerAnswer;
 };
 
 extern WrongEntry wrongAnswers[5][15];
@@ -125,7 +122,6 @@ static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Co
 
 static bool DrawKBtn(Rectangle rect, const char* text, Vector2 mouse, Color normal, Color hover) {
     bool isHover = CheckCollisionPointRec(mouse, rect);
-    bool isDown = isHover && IsMouseButtonDown(MOUSE_LEFT_BUTTON);
     DrawRectangleRounded({ rect.x + 1, rect.y + 2, rect.width, rect.height }, 0.2f, 6, { 0,0,0,100 });
     DrawRectangleRounded(rect, 0.2f, 6, isHover ? hover : normal);
     int fs = 11;
@@ -151,7 +147,7 @@ static void DrawBookScreen(float* outLX, float* outLY, float* outRX, float* outR
 
 void DrawKingdom(Screen& currentScreen) {
     if (!kgBgLoaded) { kgBg = LoadTexture("assets/kingdom-background.png"); kgBgLoaded = true; }
-    if (!kgBookLoaded) { kgBook = LoadTexture("assets/book.png"); kgBookLoaded = true; }
+    if (!kgBookLoaded) { kgBook = LoadTexture("assets/book.png");                kgBookLoaded = true; }
 
     Vector2 mouse = GetMousePosition();
     DrawTexturePro(kgBg, { 0, 0, (float)kgBg.width, (float)kgBg.height }, { 0, 0, (float)screenW, (float)screenH }, { 0, 0 }, 0.0f, WHITE);
@@ -161,9 +157,10 @@ void DrawKingdom(Screen& currentScreen) {
         float bX = (screenW / 2.0f) - (bW / 2.0f);
         float startY = screenH * 0.77f;
 
-        if (DrawKBtn({ bX, startY,      bW, bH }, "HOMEWORK", mouse, { 100,60,20,240 }, { 140,80,30,255 })) kState = KS_SUBJECT_SELECT;
-        if (DrawKBtn({ bX, startY + 28, bW, bH }, "REVISE", mouse, { 40,80,30,240 }, { 60,110,40,255 })) kState = KS_REVISE;
-        if (DrawKBtn({ bX, startY + 56, bW, bH }, "GRADES", mouse, { 30,60,100,240 }, { 40,80,140,255 })) kState = KS_GRADES;
+        if (DrawKBtn({ bX, startY + 36, bW, bH }, "HOMEWORK", mouse, { 100,60,20,240 }, { 140,80,30,255 }))   kState = KS_SUBJECT_SELECT;
+        if (DrawKBtn({ bX, startY + 60, bW, bH }, "REVISE", mouse, { 40,80,30,240 }, { 60,110,40,255 }))   kState = KS_REVISE;
+        if (DrawKBtn({ bX, startY + 84, bW, bH }, "GRADES", mouse, { 30,60,100,240 }, { 40,80,140,255 }))   kState = KS_GRADES;
+        if (DrawKBtn({ bX + 326, startY + 93, bW, bH }, "BACK", mouse, { 100,60,20,240 }, { 140,80,30,255 })) currentScreen = GAME;
 
         if (IsKeyPressed(KEY_ESCAPE)) currentScreen = GAME;
         return;
@@ -174,7 +171,7 @@ void DrawKingdom(Screen& currentScreen) {
     float btnW = pageW * 0.9f;
     float btnX = leftX + (pageW - btnW) / 2.0f;
 
-    static int permanentWrongCounts[5] = { -1, -1, -1, -1, -1 };
+    static int permanentWrongCounts[5] = { -1,-1,-1,-1,-1 };
 
     if (kState == KS_GRADES) {
         DrawText("REPORT CARD", (int)(leftX + pageW / 2 - 40), (int)leftY + 5, 14, { 40,50,90,255 });
@@ -183,9 +180,8 @@ void DrawKingdom(Screen& currentScreen) {
             DrawText(subjectNames[i], (int)leftX + 10, (int)y, 11, { 30,30,30,255 });
 
             if (subjectTested[i]) {
-                if (permanentWrongCounts[i] == -1) {
+                if (permanentWrongCounts[i] == -1)
                     permanentWrongCounts[i] = wrongCounts[i];
-                }
 
                 const char* g = GetGrade(permanentWrongCounts[i]);
                 Color gradeCol = GetGradeColor(g);
@@ -216,8 +212,8 @@ void DrawKingdom(Screen& currentScreen) {
         DrawText("CHOOSE SUBJECT", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 12, { 60,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             Rectangle r = { btnX, leftY + 35 + i * 28, btnW, 24 };
-            bool hasW = subjectTested[i] && wrongCounts[i] > 0;
-            Color c = hasW ? Color{ 110,70,20,220 } : Color{ 150,150,150,150 };
+            bool      hasW = subjectTested[i] && wrongCounts[i] > 0;
+            Color     c = hasW ? Color{ 110,70,20,220 } : Color{ 150,150,150,150 };
             if (DrawKBtn(r, subjectNames[i], mouse, c, { 140,90,30,255 })) if (hasW) StartHomework(i);
         }
         if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "BACK", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_MAIN;
@@ -230,16 +226,21 @@ void DrawKingdom(Screen& currentScreen) {
         }
         else {
             WrongEntry& we = wrongAnswers[kSubject][kHwOrder[kHwCurrent]];
+
             DrawWrappedText(we.text, (int)leftX + 8, (int)leftY + 20, (int)pageW - 16, 12, BLACK);
+
             float aW = (pageW - 5) / 2, aH = pageH * 0.18f;
             for (int i = 0; i < 4; i++) {
-                float bx = rightX + (i % 2) * (aW + 5), by = rightY + 10 + (i / 2) * (aH + 5);
+                float bx = rightX + (i % 2) * (aW + 5);
+                float by = rightY + 10 + (i / 2) * (aH + 5);
                 Color bc = { 210,210,190,200 };
                 if (kHwAnswered) bc = (i == we.correct) ? LIME : ((i == kHwSelected) ? RED : LIGHTGRAY);
                 DrawRectangleRounded({ bx, by, aW, aH }, 0.2f, 4, bc);
                 DrawWrappedText(we.options[i], (int)bx + 4, (int)by + 4, (int)aW - 8, 10, BLACK);
                 if (!kHwAnswered && CheckCollisionPointRec(mouse, { bx,by,aW,aH }) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
-                    kHwSelected = i; kHwAnswered = true; kHwResults[kHwCurrent] = (i == we.correct);
+                    kHwSelected = i;
+                    kHwAnswered = true;
+                    kHwResults[kHwCurrent] = (i == we.correct);
                     if (i == we.correct) kHwCorrect++; else kHwWrong++;
                 }
             }
@@ -249,6 +250,7 @@ void DrawKingdom(Screen& currentScreen) {
                 int mtw = MeasureText(msg, 10);
                 DrawText(msg, (int)(rightX + pageW / 2 - mtw / 2), (int)(rightY + pageH - 25), 10, DARKGRAY);
             }
+
             if (kHwAnswered && (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))) {
                 kHwCurrent++;
                 kHwSelected = -1;
@@ -256,7 +258,8 @@ void DrawKingdom(Screen& currentScreen) {
 
                 if (kHwCurrent >= kHwCount) {
                     kHwDone = true;
-                    int nc = 0;
+
+                    int        nc = 0;
                     WrongEntry tmp[15];
                     for (int i = 0; i < kHwCount; i++) {
                         if (!kHwResults[i]) {
@@ -285,7 +288,8 @@ void DrawKingdom(Screen& currentScreen) {
 
     if (kState == KS_REVISE_SUBJECT) {
         DrawText(subjectNames[kSubject], (int)(leftX + pageW / 2 - 30), (int)leftY + 5, 12, { 50,70,30,255 });
-        kRevScroll -= (int)(GetMouseWheelMove() * 15); if (kRevScroll < 0) kRevScroll = 0;
+        kRevScroll -= (int)(GetMouseWheelMove() * 15);
+        if (kRevScroll < 0) kRevScroll = 0;
         BeginScissorMode((int)leftX, (int)leftY + 25, (int)(pageW * 2), (int)pageH - 60);
         for (int i = 0; i < 8; i++) {
             float px = (i < 4) ? leftX + 8 : rightX + 8;

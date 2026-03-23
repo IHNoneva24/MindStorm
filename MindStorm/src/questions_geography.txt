@@ -1,0 +1,104 @@
+What is the capital of France?
+Lyon
+Paris
+Marseille
+Nice
+1
+
+What is the longest river?
+Amazon
+Mississippi
+Nile
+Yangtze
+2
+
+What is the largest continent?
+Africa
+Americas
+Asia
+Europe
+2
+
+Most populated country?
+USA
+India
+China
+Russia
+2
+
+How many continents are there?
+5
+6
+7
+8
+2
+
+What is the capital of Japan?
+Osaka
+Seoul
+Beijing
+Tokyo
+3
+
+What ocean is the largest?
+Atlantic
+Indian
+Arctic
+Pacific
+3
+
+What is the capital of Australia?
+Sydney
+Melbourne
+Canberra
+Perth
+2
+
+Which country has the Amazon?
+Argentina
+Colombia
+Brazil
+Peru
+2
+
+What is the smallest country?
+Monaco
+Nauru
+Vatican
+Tuvalu
+2
+
+What is the capital of Brazil?
+Sao Paulo
+Rio
+Brasilia
+Salvador
+2
+
+What is the tallest mountain?
+K2
+Kangchenjunga
+Everest
+Lhotse
+2
+
+What is the largest desert?
+Sahara
+Arabian
+Antarctic
+Gobi
+2
+
+Where is the Eiffel Tower?
+Italy
+Spain
+France
+Belgium
+2
+
+What is the capital of Canada?
+Toronto
+Vancouver
+Montreal
+Ottawa
+3
