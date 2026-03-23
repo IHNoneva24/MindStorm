@@ -12,6 +12,9 @@
 extern int screenW;
 extern int screenH;
 
+static int testWrongCounts[5] = { 0, 0, 0, 0, 0 };
+static bool countsInitialized = false;
+
 #define NUM_SUBJECTS 5
 #define MAX_WRONG    15
 
@@ -40,8 +43,8 @@ static const char* GetGrade(int wrongCount) {
 }
 
 static Color GetGradeColor(const char* grade) {
-    if (grade[0] == 'A') return GOLD;
-    if (grade[0] == 'B') return LIME;
+    if (grade[0] == 'A') return LIME;
+    if (grade[0] == 'B') return BLUE;
     if (grade[0] == 'C') return YELLOW;
     if (grade[0] == 'D') return ORANGE;
     return RED;
@@ -161,7 +164,7 @@ void DrawKingdom(Screen& currentScreen) {
         if (DrawKBtn({ bX, startY + 28, bW, bH }, "REVISE", mouse, { 40,80,30,240 }, { 60,110,40,255 })) kState = KS_REVISE;
         if (DrawKBtn({ bX, startY + 56, bW, bH }, "GRADES", mouse, { 30,60,100,240 }, { 40,80,140,255 })) kState = KS_GRADES;
 
-        if (IsKeyPressed(KEY_ESCAPE)) currentScreen = STARTGAME;
+        if (IsKeyPressed(KEY_ESCAPE)) currentScreen = GAME;
         return;
     }
 
@@ -170,6 +173,8 @@ void DrawKingdom(Screen& currentScreen) {
     float btnW = pageW * 0.9f;
     float btnX = leftX + (pageW - btnW) / 2.0f;
 
+    static int permanentWrongCounts[5] = { -1, -1, -1, -1, -1 };
+
     if (kState == KS_GRADES) {
         DrawText("REPORT CARD", (int)(leftX + pageW / 2 - 40), (int)leftY + 5, 14, { 40,50,90,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
@@ -177,10 +182,13 @@ void DrawKingdom(Screen& currentScreen) {
             DrawText(subjectNames[i], (int)leftX + 10, (int)y, 11, { 30,30,30,255 });
 
             if (subjectTested[i]) {
-                const char* g = GetGrade(wrongCounts[i]);
+                if (permanentWrongCounts[i] == -1) {
+                    permanentWrongCounts[i] = wrongCounts[i];
+                }
+
+                const char* g = GetGrade(permanentWrongCounts[i]);
                 Color gradeCol = GetGradeColor(g);
 
-                // Colored circle behind the grade
                 DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 12, gradeCol);
                 DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 10, { (unsigned char)(gradeCol.r / 2), (unsigned char)(gradeCol.g / 2), (unsigned char)(gradeCol.b / 2), 255 });
                 DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 9, gradeCol);
@@ -234,13 +242,31 @@ void DrawKingdom(Screen& currentScreen) {
                     if (i == we.correct) kHwCorrect++; else kHwWrong++;
                 }
             }
-            if (kHwAnswered && IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
-                kHwCurrent++; kHwSelected = -1; kHwAnswered = false;
+
+            if (kHwAnswered) {
+                const char* msg = "Press [ENTER] to continue";
+                int mtw = MeasureText(msg, 10);
+                DrawText(msg, (int)(rightX + pageW / 2 - mtw / 2), (int)(rightY + pageH - 25), 10, DARKGRAY);
+            }
+            if (kHwAnswered && (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))) {
+                kHwCurrent++;
+                kHwSelected = -1;
+                kHwAnswered = false;
+
                 if (kHwCurrent >= kHwCount) {
                     kHwDone = true;
-                    int nc = 0; WrongEntry tmp[15];
-                    for (int i = 0; i < kHwCount; i++) if (!kHwResults[i]) tmp[nc++] = wrongAnswers[kSubject][kHwOrder[i]];
-                    wrongCounts[kSubject] = nc; for (int i = 0; i < nc; i++) wrongAnswers[kSubject][i] = tmp[i];
+                    int nc = 0;
+                    WrongEntry tmp[15];
+                    for (int i = 0; i < kHwCount; i++) {
+                        if (!kHwResults[i]) {
+                            tmp[nc++] = wrongAnswers[kSubject][kHwOrder[i]];
+                        }
+                    }
+
+                    wrongCounts[kSubject] = nc;
+                    for (int i = 0; i < nc; i++) {
+                        wrongAnswers[kSubject][i] = tmp[i];
+                    }
                 }
             }
         }

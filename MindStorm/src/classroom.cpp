@@ -42,8 +42,8 @@ static const char* GetGrade(int correct) {
 }
 
 static Color GetGradeColor(const char* grade) {
-    if (grade[0] == 'A') return GOLD;
-    if (grade[0] == 'B') return LIME;
+    if (grade[0] == 'A') return LIME;
+    if (grade[0] == 'B') return SKYBLUE;
     if (grade[0] == 'C') return YELLOW;
     if (grade[0] == 'D') return ORANGE;
     return RED;

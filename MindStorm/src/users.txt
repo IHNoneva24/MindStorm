@@ -1,2 +1,3 @@
 Galin,$argon2id$v=19$m=65536,t=2,p=1$KiBuOCqbV1FbqofYbTmLqA$8o7TbW00acbcp23uXCFWgqur3N3AFZIasQh41djffz8
 Iveta,$argon2id$v=19$m=65536,t=2,p=1$mAhoFnbHyUzsehtyS3PkAQ$ma3TLi6wdlbxonffrA5ZD7mLQkd6gfZBNxgm27t/RfQ
+Velin,$argon2id$v=19$m=65536,t=2,p=1$b68i1VCNr/Q3l015dLH5gQ$MABb2YDtlGCxNApNa44E1vzBtk0ldozlmuYDVUA4zgU
