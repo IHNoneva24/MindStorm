@@ -17,7 +17,7 @@ static bool DrawCustomButton(Rectangle rect, const char* text, Vector2 mouse, Co
 
     int fs = 22;
     int tw = MeasureText(text, fs);
-    DrawText(text, (int)(rect.x + rect.width / 2 - tw / 2), (int)(rect.y + rect.height / 2 - fs / 2), fs, WHITE);
+    DrawText(text, static_cast<int>(rect.x + rect.width / 2 - tw / 2), static_cast<int>(rect.y + rect.height / 2 - fs / 2), fs, WHITE);
 
     return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
 }
@@ -73,8 +73,8 @@ void DrawRules(Screen& currentScreen) {
     Vector2 mouse = GetMousePosition();
 
     DrawTexturePro(rulesBackground,
-        { 0, 0, (float)rulesBackground.width, (float)rulesBackground.height },
-        { 0, 0, (float)screenW, (float)screenH },
+        { 0, 0, static_cast<float>(rulesBackground.width), static_cast<float>(rulesBackground.height) },
+        { 0, 0, static_cast<float>(screenW), static_cast<float>(screenH) },
         { 0, 0 }, 0.0f, WHITE);
 
     const char* title = "MIND STORM RULES";
@@ -98,7 +98,7 @@ void DrawRules(Screen& currentScreen) {
         "6. TO GO BACK PRESS ESC";
 
     Font defaultFont = GetFontDefault();
-    float fontSize = 20.0f; 
+    float fontSize = 20.0f;
     float spacing = 2.0f;
 
     DrawTextBoxed(

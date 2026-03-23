@@ -47,8 +47,8 @@ static bool SgDrawButton(Rectangle rect, const char* text, Vector2 mouse,
     int fs = 22;
     int tw = MeasureText(text, fs);
     SgDrawPixelText(text,
-        (int)(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
-        (int)(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
         fs, SG_WHITE);
 
     return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
@@ -71,15 +71,15 @@ static void DrawThinkingBubble(float brainY, const char* line1, const char* line
     DrawRectangleRounded({ bubX, bubY, bubW, bubH }, 0.35f, 10, SG_BUBBLE);
     DrawRectangleRoundedLines({ bubX, bubY, bubW, bubH }, 0.35f, 10, SG_BUBBLE_O);
 
-    DrawCircle((int)leftCenterX, (int)(bubY + bubH + 8), 7.0f, SG_BUBBLE);
-    DrawCircleLines((int)leftCenterX, (int)(bubY + bubH + 8), 7.0f, SG_BUBBLE_O);
-    DrawCircle((int)(leftCenterX - 8), (int)(bubY + bubH + 20), 5.0f, SG_BUBBLE);
-    DrawCircleLines((int)(leftCenterX - 8), (int)(bubY + bubH + 20), 5.0f, SG_BUBBLE_O);
-    DrawCircle((int)(leftCenterX - 14), (int)(bubY + bubH + 30), 3.0f, SG_BUBBLE);
-    DrawCircleLines((int)(leftCenterX - 14), (int)(bubY + bubH + 30), 3.0f, SG_BUBBLE_O);
+    DrawCircle(static_cast<int>(leftCenterX), static_cast<int>(bubY + bubH + 8), 7.0f, SG_BUBBLE);
+    DrawCircleLines(static_cast<int>(leftCenterX), static_cast<int>(bubY + bubH + 8), 7.0f, SG_BUBBLE_O);
+    DrawCircle(static_cast<int>(leftCenterX - 8), static_cast<int>(bubY + bubH + 20), 5.0f, SG_BUBBLE);
+    DrawCircleLines(static_cast<int>(leftCenterX - 8), static_cast<int>(bubY + bubH + 20), 5.0f, SG_BUBBLE_O);
+    DrawCircle(static_cast<int>(leftCenterX - 14), static_cast<int>(bubY + bubH + 30), 3.0f, SG_BUBBLE);
+    DrawCircleLines(static_cast<int>(leftCenterX - 14), static_cast<int>(bubY + bubH + 30), 3.0f, SG_BUBBLE_O);
 
-    DrawText(line1, (int)(leftCenterX - line1W / 2.0f), (int)(bubY + padding), fs, SG_TEXT);
-    DrawText(line2, (int)(leftCenterX - line2W / 2.0f), (int)(bubY + padding + fs + 8), fs, SG_TEXT);
+    DrawText(line1, static_cast<int>(leftCenterX - line1W / 2.0f), static_cast<int>(bubY + padding), fs, SG_TEXT);
+    DrawText(line2, static_cast<int>(leftCenterX - line2W / 2.0f), static_cast<int>(bubY + padding + fs + 8), fs, SG_TEXT);
 }
 
 void DrawStartGame(Screen& currentScreen) {
@@ -94,13 +94,13 @@ void DrawStartGame(Screen& currentScreen) {
 
     DrawRectangle(0, 0, screenW / 2, screenH, SG_BG_LEFT);
 
-    Rectangle classroomSrc = { 0, 0, (float)sgClassroom.width, (float)sgClassroom.height };
-    Rectangle classroomDst = { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH };
+    Rectangle classroomSrc = { 0, 0, static_cast<float>(sgClassroom.width), static_cast<float>(sgClassroom.height) };
+    Rectangle classroomDst = { static_cast<float>(screenW / 2), 0, static_cast<float>(screenW / 2), static_cast<float>(screenH) };
     DrawTexturePro(sgClassroom, classroomSrc, classroomDst, Vector2{ 0, 0 }, 0.0f, WHITE);
     DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0, 0, 0, 60 });
 
     float brainH = screenH * 0.55f;
-    float brainW = brainH * ((float)sgBrain.width / sgBrain.height);
+    float brainW = brainH * (static_cast<float>(sgBrain.width) / sgBrain.height);
     float brainX = (screenW / 2.0f - brainW) / 2.0f;
     float brainY = screenH - brainH;
 
@@ -109,7 +109,7 @@ void DrawStartGame(Screen& currentScreen) {
     const char* line2 = "Welcome to MindStorm!";
     DrawThinkingBubble(brainY, line1, line2);
 
-    Rectangle brainSrc = { 0, 0, (float)sgBrain.width, (float)sgBrain.height };
+    Rectangle brainSrc = { 0, 0, static_cast<float>(sgBrain.width), static_cast<float>(sgBrain.height) };
     Rectangle brainDst = { brainX, brainY, brainW, brainH };
     DrawTexturePro(sgBrain, brainSrc, brainDst, Vector2{ 0, 0 }, 0.0f, WHITE);
 
@@ -117,13 +117,13 @@ void DrawStartGame(Screen& currentScreen) {
     int titleFs = 48;
     int titleW = MeasureText(title, titleFs);
     SgDrawPixelText(title,
-        (int)(rightCenterX - titleW / 2),
-        (int)(screenH * 0.08f),
+        static_cast<int>(rightCenterX - titleW / 2),
+        static_cast<int>(screenH * 0.08f),
         titleFs, SG_WHITE);
 
-    DrawRectangle((int)(screenW * 0.55f),
-        (int)(screenH * 0.08f + titleFs + 8),
-        (int)(screenW * 0.38f), 3, SG_PANEL_B);
+    DrawRectangle(static_cast<int>(screenW * 0.55f),
+        static_cast<int>(screenH * 0.08f + titleFs + 8),
+        static_cast<int>(screenW * 0.38f), 3, SG_PANEL_B);
 
     float btnW = screenW * 0.28f;
     float btnH = 52.0f;

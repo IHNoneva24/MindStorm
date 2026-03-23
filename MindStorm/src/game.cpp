@@ -140,8 +140,8 @@ static int NearWhichHouse(float px, float py, float pW, float pH,
     };
 
     for (int i = 0; i < 8; i++) {
-        int gx = (int)((probes[i][0] - offX) / tileSize);
-        int gy = (int)((probes[i][1] - offY) / tileSize);
+        int gx = static_cast<int>((probes[i][0] - offX) / tileSize);
+        int gy = static_cast<int>((probes[i][1] - offY) / tileSize);
         if (gx < 0 || gy < 0 || gx >= MAP_W || gy >= MAP_H) continue;
         int id = map[gy][gx];
         if (id >= H1 && id <= K) return id;
@@ -150,16 +150,16 @@ static int NearWhichHouse(float px, float py, float pW, float pH,
 }
 
 static bool IsOnIsland(float px, float py, float offX, float offY, int tileSize) {
-    int gx = (int)((px - offX) / tileSize);
-    int gy = (int)((py - offY) / tileSize);
+    int gx = static_cast<int>((px - offX) / tileSize);
+    int gy = static_cast<int>((py - offY) / tileSize);
     if (gx < 0 || gy < 0 || gx >= MAP_W || gy >= MAP_H) return false;
     int id = map[gy][gx];
     return id != _ && id < R1;
 }
 
 static bool IsStructureTile(float px, float py, float offX, float offY, int tileSize) {
-    int gx = (int)((px - offX) / tileSize);
-    int gy = (int)((py - offY) / tileSize);
+    int gx = static_cast<int>((px - offX) / tileSize);
+    int gy = static_cast<int>((py - offY) / tileSize);
     if (gx < 0 || gy < 0 || gx >= MAP_W || gy >= MAP_H) return false;
     int id = map[gy][gx];
     return id == K || (id >= H1 && id <= H5) || id == T;
@@ -172,15 +172,15 @@ static void DrawEPrompt(float px, float py, float pH) {
     float by = py - pH / 2.0f - boxSize - 12.0f;
 
     DrawRectangleRounded({ bx - 2, by - 2, boxSize + 4, boxSize + 4 },
-        0.3f, 6, { 255, 255, (unsigned char)(200 + pulse * 55), 255 });
+        0.3f, 6, { 255, 255, static_cast<unsigned char>(200 + pulse * 55), 255 });
     DrawRectangleRounded({ bx, by, boxSize, boxSize }, 0.3f, 6, { 0, 0, 0, 200 });
 
     int fs = 22;
     int tw = MeasureText("E", fs);
-    DrawText("E", (int)(bx + boxSize / 2 - tw / 2) + 1,
-        (int)(by + boxSize / 2 - fs / 2) + 1, fs, { 0, 0, 0, 150 });
-    DrawText("E", (int)(bx + boxSize / 2 - tw / 2),
-        (int)(by + boxSize / 2 - fs / 2), fs, WHITE);
+    DrawText("E", static_cast<int>(bx + boxSize / 2 - tw / 2) + 1,
+        static_cast<int>(by + boxSize / 2 - fs / 2) + 1, fs, { 0, 0, 0, 150 });
+    DrawText("E", static_cast<int>(bx + boxSize / 2 - tw / 2),
+        static_cast<int>(by + boxSize / 2 - fs / 2), fs, WHITE);
 }
 
 void DrawGame(Screen& currentScreen) {
@@ -306,7 +306,7 @@ void DrawGame(Screen& currentScreen) {
     int   tfw = Tr.width / 8;
     float tW = tfw * treeScale;
     float tH = Tr.height * treeScale;
-    Rectangle tSrc = { (float)(gmTreeFrame * tfw), 0, (float)tfw, (float)Tr.height };
+    Rectangle tSrc = { static_cast<float>(gmTreeFrame * tfw), 0, static_cast<float>(tfw), static_cast<float>(Tr.height) };
 
     float houseW = 128.0f;
     float houseH = 128.0f;
@@ -316,7 +316,7 @@ void DrawGame(Screen& currentScreen) {
     for (int ty = 0; ty * tileSize < screenH + tileSize; ty++)
         for (int tx = 0; tx * tileSize < screenW + tileSize; tx++)
             DrawTexturePro(Wa, { 0, 0, 64, 64 },
-                { (float)(tx * tileSize), (float)(ty * tileSize), 64, 64 },
+                { static_cast<float>(tx * tileSize), static_cast<float>(ty * tileSize), 64, 64 },
                 { 0, 0 }, 0.0f, WHITE);
 
     for (int gy = 0; gy < MAP_H; gy++)
@@ -327,19 +327,19 @@ void DrawGame(Screen& currentScreen) {
             float dy = offY + gy * tileSize;
             if (id == T || (id >= H1 && id <= H5) || id == K)
                 DrawTexturePro(TM, { 64, 64, 64, 64 },
-                    { dx, dy, (float)tileSize, (float)tileSize },
+                    { dx, dy, static_cast<float>(tileSize), static_cast<float>(tileSize) },
                     { 0, 0 }, 0.0f, WHITE);
             else if (id < R1)
                 DrawTexturePro(TM, TileToSrc(id),
-                    { dx, dy, (float)tileSize, (float)tileSize },
+                    { dx, dy, static_cast<float>(tileSize), static_cast<float>(tileSize) },
                     { 0, 0 }, 0.0f, WHITE);
         }
 
     Rectangle charSrc = {
-        (float)(playerFrame * FRAME_W),
-        (float)(playerDir * FRAME_H),
-        (float)FRAME_W,
-        (float)FRAME_H
+        static_cast<float>(playerFrame * FRAME_W),
+        static_cast<float>(playerDir * FRAME_H),
+        static_cast<float>(FRAME_W),
+        static_cast<float>(FRAME_H)
     };
     Rectangle charDst = {
         playerX - pW / 2.0f,
@@ -358,9 +358,9 @@ void DrawGame(Screen& currentScreen) {
             if (id >= R1 && id <= R4) {
                 Texture2D& rt = Ro[id - R1];
                 int   rfw = rt.width / 16;
-                float rw = (float)rfw;
-                float rh = (float)rt.height;
-                Rectangle src = { (float)(gmRockFrame * rfw), 0, rw, rh };
+                float rw = static_cast<float>(rfw);
+                float rh = static_cast<float>(rt.height);
+                Rectangle src = { static_cast<float>(gmRockFrame * rfw), 0, rw, rh };
                 Rectangle dst = { dx + tileSize / 2.0f - rw / 2.0f,
                                   dy + tileSize / 2.0f - rh / 2.0f, rw, rh };
                 DrawTexturePro(rt, src, dst, { 0, 0 }, 0.0f, WHITE);
@@ -374,13 +374,13 @@ void DrawGame(Screen& currentScreen) {
                 int hi = id - H1;
                 Rectangle dst = { dx + tileSize / 2.0f - houseW / 2.0f,
                                   dy + tileSize - houseH, houseW, houseH };
-                DrawTexturePro(Ho[hi], { 0, 0, (float)Ho[hi].width, (float)Ho[hi].height }, dst, { 0, 0 }, 0.0f, WHITE);
+                DrawTexturePro(Ho[hi], { 0, 0, static_cast<float>(Ho[hi].width), static_cast<float>(Ho[hi].height) }, dst, { 0, 0 }, 0.0f, WHITE);
             }
             else if (id == K) {
                 Rectangle dst = { dx + tileSize / 2.0f - kingdomW / 2.0f,
                                   dy + tileSize / 2.0f - kingdomH / 2.0f,
                                   kingdomW, kingdomH };
-                DrawTexturePro(Ki, { 0, 0, (float)Ki.width, (float)Ki.height },
+                DrawTexturePro(Ki, { 0, 0, static_cast<float>(Ki.width), static_cast<float>(Ki.height) },
                     dst, { 0, 0 }, 0.0f, WHITE);
             }
         }

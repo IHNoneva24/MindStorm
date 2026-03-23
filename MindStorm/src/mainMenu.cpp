@@ -27,8 +27,8 @@ static void DrawButton(Rectangle rect, const char* text, Vector2 mouse) {
 
     int fontSize = 26;
     int tw = MeasureText(text, fontSize);
-    int tx = (int)(rect.x + rect.width / 2 - tw / 2);
-    int ty = (int)(rect.y + rect.height / 2 - fontSize / 2);
+    int tx = static_cast<int>(rect.x + rect.width / 2 - tw / 2);
+    int ty = static_cast<int>(rect.y + rect.height / 2 - fontSize / 2);
 
     DrawText(text, tx + 2, ty + 2, fontSize, Color{ 0, 0, 0, 140 });
     DrawText(text, tx, ty, fontSize, RAYWHITE);
@@ -48,30 +48,30 @@ void DrawMainMenu(Screen& currentScreen) {
     DrawRectangle(0, 0, screenW, screenH, BLACK);
     DrawRectangle(0, 0, screenW / 2, screenH, Color{ 144, 210, 144, 255 });
 
-    Rectangle classroomSrc = { 0, 0, (float)classroom.width, (float)classroom.height };
-    Rectangle classroomDst = { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH };
+    Rectangle classroomSrc = { 0, 0, static_cast<float>(classroom.width), static_cast<float>(classroom.height) };
+    Rectangle classroomDst = { static_cast<float>(screenW / 2), 0, static_cast<float>(screenW / 2), static_cast<float>(screenH) };
     DrawTexturePro(classroom, classroomSrc, classroomDst, Vector2{ 0, 0 }, 0.0f, WHITE);
 
     float brainH = screenH * 0.55f;
-    float brainW = brainH * ((float)brain.width / brain.height);
+    float brainW = brainH * (static_cast<float>(brain.width) / brain.height);
     float brainX = (screenW / 2.0f - brainW) / 2.0f;
     float brainY = screenH - brainH;
 
-    Rectangle brainSrc = { 0, 0, (float)brain.width, (float)brain.height };
+    Rectangle brainSrc = { 0, 0, static_cast<float>(brain.width), static_cast<float>(brain.height) };
     Rectangle brainDst = { brainX, brainY, brainW, brainH };
     DrawTexturePro(brain, brainSrc, brainDst, Vector2{ 0, 0 }, 0.0f, WHITE);
 
     float lampH = brainH * 0.65f;
-    float lampW = lampH * ((float)lamp.width / lamp.height);
+    float lampW = lampH * (static_cast<float>(lamp.width) / lamp.height);
     float lampX = (screenW / 2.0f - lampW) / 2.0f;
     float lampY = brainY - lampH * 0.85f;
 
-    Rectangle lampSrc = { 0, 0, (float)lamp.width, (float)lamp.height };
+    Rectangle lampSrc = { 0, 0, static_cast<float>(lamp.width), static_cast<float>(lamp.height) };
     Rectangle lampDst = { lampX, lampY, lampW, lampH };
     DrawTexturePro(lamp, lampSrc, lampDst, Vector2{ 0, 0 }, 0.0f, WHITE);
 
     const char* title = "MIND STORM";
-    float titleSize = (float)(screenH * 0.11f);
+    float titleSize = static_cast<float>(screenH * 0.11f);
     float spacing = -2.0f;
     Vector2 size = MeasureTextEx(pixelFont, title, titleSize, spacing);
     Vector2 pos = { screenW / 2.0f - size.x / 2.0f, screenH * 0.04f };

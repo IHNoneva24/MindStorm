@@ -76,10 +76,10 @@ static void DrawInputBox(Rectangle rect, const char* label, char* buffer,
     DrawRectangleRounded(rect, 0.2f, 8, CLR_INPUT);
 
     int labelFs = 19;
-    DrawText(label, (int)rect.x + 4, (int)rect.y - labelFs - 6, labelFs, CLR_LABEL);
+    DrawText(label, static_cast<int>(rect.x) + 4, static_cast<int>(rect.y) - labelFs - 6, labelFs, CLR_LABEL);
 
     char display[33] = "";
-    int  len = (int)strlen(buffer);
+    int  len = static_cast<int>(strlen(buffer));
     if (isPassword) {
         for (int i = 0; i < len && i < 32; i++) display[i] = '*';
         display[len] = '\0';
@@ -90,18 +90,18 @@ static void DrawInputBox(Rectangle rect, const char* label, char* buffer,
     }
 
     int fs = 24;
-    DrawText(display, (int)rect.x + 14, (int)(rect.y + rect.height / 2 - fs / 2), fs, CLR_WHITE);
+    DrawText(display, static_cast<int>(rect.x) + 14, static_cast<int>(rect.y + rect.height / 2 - fs / 2), fs, CLR_WHITE);
 
-    if (focused && (int)(GetTime() * 2) % 2 == 0) {
-        int curX = (int)rect.x + 14 + MeasureText(display, fs);
-        DrawRectangle(curX, (int)(rect.y + rect.height / 2 - fs / 2), 2, fs, CLR_WHITE);
+    if (focused && static_cast<int>(GetTime() * 2) % 2 == 0) {
+        int curX = static_cast<int>(rect.x) + 14 + MeasureText(display, fs);
+        DrawRectangle(curX, static_cast<int>(rect.y + rect.height / 2 - fs / 2), 2, fs, CLR_WHITE);
     }
 
     if (focused) {
         int ch = GetCharPressed();
         while (ch != 0) {
             if (ch >= 32 && ch <= 126 && len < maxLen - 1) {
-                buffer[len++] = (char)ch;
+                buffer[len++] = static_cast<char>(ch);
                 buffer[len] = '\0';
             }
             ch = GetCharPressed();
@@ -123,8 +123,8 @@ static bool DrawLoginButton(Rectangle rect, const char* text, Vector2 mouse,
 
     int fs = 24, tw = MeasureText(text, fs);
     DrawPixelText(text,
-        (int)(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
-        (int)(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
         fs, CLR_WHITE);
 
     return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
@@ -161,34 +161,34 @@ void DrawLogin(Screen& currentScreen) {
 
     DrawRectangle(0, 0, screenW / 2, screenH, CLR_BG_LEFT);
     DrawTexturePro(loginClassroom,
-        { 0, 0, (float)loginClassroom.width, (float)loginClassroom.height },
-        { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH },
+        { 0, 0, static_cast<float>(loginClassroom.width), static_cast<float>(loginClassroom.height) },
+        { static_cast<float>(screenW / 2), 0, static_cast<float>(screenW / 2), static_cast<float>(screenH) },
         { 0, 0 }, 0.0f, WHITE);
     DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0,0,0,100 });
 
     float brainH = screenH * 0.55f;
-    float brainW = brainH * ((float)loginBrain.width / loginBrain.height);
+    float brainW = brainH * (static_cast<float>(loginBrain.width) / loginBrain.height);
     float brainX = (screenW / 2.0f - brainW) / 2.0f;
     float brainY = screenH - brainH;
     DrawTexturePro(loginBrain,
-        { 0, 0, (float)loginBrain.width, (float)loginBrain.height },
+        { 0, 0, static_cast<float>(loginBrain.width), static_cast<float>(loginBrain.height) },
         { brainX, brainY, brainW, brainH }, { 0,0 }, 0.0f, WHITE);
 
     float pulse = (sinf(GetTime() * 3.0f) + 1.0f) / 2.0f;
-    unsigned char br = (unsigned char)(180 + pulse * 75);
+    unsigned char br = static_cast<unsigned char>(180 + pulse * 75);
     float lampH = brainH * 0.65f;
-    float lampW = lampH * ((float)loginLamp.width / loginLamp.height);
+    float lampW = lampH * (static_cast<float>(loginLamp.width) / loginLamp.height);
     float lampX = brainX + brainW * 0.5f - lampW * 0.5f;
     float lampY = brainY - lampH * 0.85f;
     DrawTexturePro(loginLamp,
-        { 0, 0, (float)loginLamp.width, (float)loginLamp.height },
+        { 0, 0, static_cast<float>(loginLamp.width), static_cast<float>(loginLamp.height) },
         { lampX, lampY, lampW, lampH }, { 0,0 }, 0.0f, Color{ br, br, br, 255 });
 
     const char* title = "LOG IN";
     int titleFs = 48, titleW = MeasureText(title, titleFs);
-    DrawPixelText(title, (int)(rightCenterX - titleW / 2), (int)(screenH * 0.08f), titleFs, CLR_WHITE);
-    DrawRectangle((int)(screenW * 0.55f), (int)(screenH * 0.08f + titleFs + 10),
-        (int)(screenW * 0.38f), 3, CLR_PANEL_B);
+    DrawPixelText(title, static_cast<int>(rightCenterX - titleW / 2), static_cast<int>(screenH * 0.08f), titleFs, CLR_WHITE);
+    DrawRectangle(static_cast<int>(screenW * 0.55f), static_cast<int>(screenH * 0.08f + titleFs + 10),
+        static_cast<int>(screenW * 0.38f), 3, CLR_PANEL_B);
 
     float bw = screenW * 0.32f;
     float bh = 52.0f;
@@ -220,8 +220,8 @@ void DrawLogin(Screen& currentScreen) {
 
     if (showError) {
         int efw = MeasureText(errorMsg, 18);
-        DrawText(errorMsg, (int)(rightCenterX - efw / 2),
-            (int)(loginBtn.y + btnH + 12), 18, CLR_ERR);
+        DrawText(errorMsg, static_cast<int>(rightCenterX - efw / 2),
+            static_cast<int>(loginBtn.y + btnH + 12), 18, CLR_ERR);
     }
 
     float    backW = bw * 0.45f;

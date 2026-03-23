@@ -56,7 +56,7 @@ static const char* subjectFiles[NUM_SUBJECTS] = {
 static bool ReadLine(FILE* f, char* buf, int bufSize) {
     while (true) {
         if (!fgets(buf, bufSize, f)) return false;
-        int len = (int)strlen(buf);
+        int len = static_cast<int>(strlen(buf));
         while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r')) buf[--len] = '\0';
         if (len > 0) return true;
     }
@@ -141,7 +141,7 @@ static void ShuffleOrder() {
 }
 
 static void InitClassroom() {
-    srand((unsigned int)time(nullptr));
+    srand(static_cast<unsigned int>(time(nullptr)));
 
     int subIdx = maths ? 0 :
         chemistry ? 1 :
@@ -191,7 +191,7 @@ static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Co
             if (c == '\0') break;
         }
         else {
-            int len = (int)strlen(word);
+            int len = static_cast<int>(strlen(word));
             word[len] = c;
             word[len + 1] = '\0';
         }
@@ -211,8 +211,8 @@ void DrawClassroom(Screen& currentScreen) {
     float cy = screenH / 2.0f;
 
     DrawTexturePro(clsBg,
-        { 0, 0, (float)clsBg.width, (float)clsBg.height },
-        { 0, 0, (float)screenW, (float)screenH },
+        { 0, 0, static_cast<float>(clsBg.width), static_cast<float>(clsBg.height) },
+        { 0, 0, static_cast<float>(screenW), static_cast<float>(screenH) },
         { 0, 0 }, 0.0f, WHITE);
 
     if (clsShowScore) {
@@ -226,24 +226,24 @@ void DrawClassroom(Screen& currentScreen) {
         DrawRectangleRounded({ panX, panY, panW, panH }, 0.1f, 8, { 25, 35, 25, 245 });
 
         const char* title = "ACADEMIC RESULTS";
-        DrawText(title, (int)(cx - MeasureText(title, 28) / 2), (int)(panY + 25), 28, { 200, 255, 200, 255 });
+        DrawText(title, static_cast<int>(cx - MeasureText(title, 28) / 2), static_cast<int>(panY + 25), 28, { 200, 255, 200, 255 });
 
         const char* gradeStr = GetGrade(clsCorrect);
         Color gCol = GetGradeColor(gradeStr);
 
         DrawCircleV({ panX + 120, panY + 115 }, 70, { 40, 65, 40, 255 });
-        DrawCircleLines((int)(panX + 120), (int)(panY + 115), 70, gCol);
-        DrawCircleLines((int)(panX + 120), (int)(panY + 115), 66, Fade(gCol, 0.3f));
-        DrawText("GRADE", (int)(panX + 120 - MeasureText("GRADE", 18) / 2), (int)(panY + 65), 18, LIGHTGRAY);
-        DrawText(gradeStr, (int)(panX + 120 - MeasureText(gradeStr, 70) / 2), (int)(panY + 85), 70, gCol);
+        DrawCircleLines(static_cast<int>(panX + 120), static_cast<int>(panY + 115), 70, gCol);
+        DrawCircleLines(static_cast<int>(panX + 120), static_cast<int>(panY + 115), 66, Fade(gCol, 0.3f));
+        DrawText("GRADE", static_cast<int>(panX + 120 - MeasureText("GRADE", 18) / 2), static_cast<int>(panY + 65), 18, LIGHTGRAY);
+        DrawText(gradeStr, static_cast<int>(panX + 120 - MeasureText(gradeStr, 70) / 2), static_cast<int>(panY + 85), 70, gCol);
 
         char correctStr[32], wrongStr[32];
         sprintf_s(correctStr, "Correct: %d / %d", clsCorrect, MAX_Q);
         sprintf_s(wrongStr, "Errors: %d", clsWrong);
-        DrawText(correctStr, (int)(panX + 220), (int)(panY + 90), 22, LIME);
-        DrawText(wrongStr, (int)(panX + 220), (int)(panY + 125), 22, RED);
+        DrawText(correctStr, static_cast<int>(panX + 220), static_cast<int>(panY + 90), 22, LIME);
+        DrawText(wrongStr, static_cast<int>(panX + 220), static_cast<int>(panY + 125), 22, RED);
 
-        DrawRectangle((int)(panX + 40), (int)(panY + 195), (int)(panW - 80), 2, { 100, 150, 100, 100 });
+        DrawRectangle(static_cast<int>(panX + 40), static_cast<int>(panY + 195), static_cast<int>(panW - 80), 2, { 100, 150, 100, 100 });
 
         float listY = panY + 215;
         float listH = panH - 300;
@@ -251,11 +251,11 @@ void DrawClassroom(Screen& currentScreen) {
         float totalH = MAX_Q * itemH;
         float maxScroll = totalH > listH ? totalH - listH : 0;
 
-        clsScoreScroll -= (int)(GetMouseWheelMove() * 40);
+        clsScoreScroll -= static_cast<int>(GetMouseWheelMove() * 40);
         if (clsScoreScroll < 0) clsScoreScroll = 0;
-        if (clsScoreScroll > (int)maxScroll) clsScoreScroll = (int)maxScroll;
+        if (clsScoreScroll > static_cast<int>(maxScroll)) clsScoreScroll = static_cast<int>(maxScroll);
 
-        BeginScissorMode((int)(panX + 20), (int)listY, (int)(panW - 40), (int)listH);
+        BeginScissorMode(static_cast<int>(panX + 20), static_cast<int>(listY), static_cast<int>(panW - 40), static_cast<int>(listH));
         for (int i = 0; i < MAX_Q; i++) {
             Question& q = clsQuestions[clsOrder[i]];
             int       playerAns = clsPlayerAnswers[i];
@@ -269,8 +269,8 @@ void DrawClassroom(Screen& currentScreen) {
 
             char qNumLabel[16];
             sprintf_s(qNumLabel, "Q%d:", i + 1);
-            DrawText(qNumLabel, (int)(panX + 55), (int)(iy + 15), 18, correct ? LIME : RED);
-            DrawWrappedText(q.text, (int)(panX + 105), (int)(iy + 15), (int)(panW - 160), 16, WHITE);
+            DrawText(qNumLabel, static_cast<int>(panX + 55), static_cast<int>(iy + 15), 18, correct ? LIME : RED);
+            DrawWrappedText(q.text, static_cast<int>(panX + 105), static_cast<int>(iy + 15), static_cast<int>(panW - 160), 16, WHITE);
 
             char resTxt[256];
             if (correct)
@@ -280,7 +280,7 @@ void DrawClassroom(Screen& currentScreen) {
             else
                 sprintf_s(resTxt, "FAIL: Your '%s' -> Correct '%s'", q.options[playerAns], q.options[q.correct]);
 
-            DrawText(resTxt, (int)(panX + 105), (int)(iy + 53), 15,
+            DrawText(resTxt, static_cast<int>(panX + 105), static_cast<int>(iy + 53), 15,
                 correct ? Color{ 160,255,160,200 } : Color{ 255,160,160,200 });
         }
         EndScissorMode();
@@ -293,7 +293,7 @@ void DrawClassroom(Screen& currentScreen) {
         DrawRectangleRounded(backBtn, 0.4f, 8, hover ? Color{ 70,200,90,255 } : Color{ 50,150,60,255 });
         DrawRectangleLinesEx(backBtn, 2, WHITE);
         const char* backTxt = "RETURN TO MAP";
-        DrawText(backTxt, (int)(cx - MeasureText(backTxt, 22) / 2), (int)(backBtn.y + 16), 22, WHITE);
+        DrawText(backTxt, static_cast<int>(cx - MeasureText(backTxt, 22) / 2), static_cast<int>(backBtn.y + 16), 22, WHITE);
 
         if ((hover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) || IsKeyPressed(KEY_ESCAPE)) {
             clsInited = false;
@@ -312,22 +312,22 @@ void DrawClassroom(Screen& currentScreen) {
 
     char qNum[32];
     sprintf_s(qNum, sizeof(qNum), "Question %d / %d", clsCurrent + 1, MAX_Q);
-    DrawText(qNum, (int)(bbX + bbW / 2 - MeasureText(qNum, 16) / 2), (int)(bbY + 45), 16, { 180, 230, 180, 220 });
-    DrawWrappedText(q.text, (int)(bbX + 50), (int)(bbY + 70), (int)(bbW - 100), 18, { 240, 240, 200, 255 });
+    DrawText(qNum, static_cast<int>(bbX + bbW / 2 - MeasureText(qNum, 16) / 2), static_cast<int>(bbY + 45), 16, { 180, 230, 180, 220 });
+    DrawWrappedText(q.text, static_cast<int>(bbX + 50), static_cast<int>(bbY + 70), static_cast<int>(bbW - 100), 18, { 240, 240, 200, 255 });
 
     if (clsAnswered) {
         const char* msg = (clsSelected == q.correct) ? "CORRECT!" : "WRONG!";
         Color       msgCol = (clsSelected == q.correct) ? Color{ 100,255,100,255 } : Color{ 255,120,120,255 };
-        DrawText(msg, (int)(bbX + bbW / 2 - MeasureText(msg, 32) / 2), (int)(bbY + bbH - 75), 32, msgCol);
+        DrawText(msg, static_cast<int>(bbX + bbW / 2 - MeasureText(msg, 32) / 2), static_cast<int>(bbY + bbH - 75), 32, msgCol);
 
         if (clsSelected != q.correct) {
             char cl[128];
             sprintf_s(cl, sizeof(cl), "Correct Answer: %s", q.options[q.correct]);
-            DrawText(cl, (int)(bbX + bbW / 2 - MeasureText(cl, 18) / 2), (int)(bbY + bbH - 36), 18, { 180,255,180,255 });
+            DrawText(cl, static_cast<int>(bbX + bbW / 2 - MeasureText(cl, 18) / 2), static_cast<int>(bbY + bbH - 36), 18, { 180,255,180,255 });
         }
 
         const char* nextTxt = (clsCurrent + 1 < MAX_Q) ? "Press [ENTER] for Next" : "Press [ENTER] for Results";
-        DrawText(nextTxt, (int)(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2), (int)(bbY + bbH - 12), 16, { 200,200,160,200 });
+        DrawText(nextTxt, static_cast<int>(bbX + bbW / 2 - MeasureText(nextTxt, 16) / 2), static_cast<int>(bbY + bbH - 12), 16, { 200,200,160,200 });
 
         if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
             clsCurrent++;
@@ -392,8 +392,8 @@ void DrawClassroom(Screen& currentScreen) {
         DrawRectangleRounded(btn, 0.2f, 6, bgCol);
 
         int fs = 14;
-        DrawWrappedText(q.options[i], (int)(bx + 10), (int)(by + btnH / 2 - fs),
-            (int)(btnW - 20), fs,
+        DrawWrappedText(q.options[i], static_cast<int>(bx + 10), static_cast<int>(by + btnH / 2 - fs),
+            static_cast<int>(btnW - 20), fs,
             (clsAnswered && i == q.correct) ? Color{ 200,255,200,255 } : WHITE);
 
         if (!clsAnswered && clsCurrent < MAX_Q &&

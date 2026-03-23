@@ -92,10 +92,10 @@ static void RegDrawInputBox(Rectangle rect, const char* label, char* buffer,
     DrawRectangleRounded(rect, 0.2f, 8, REG_INPUT);
 
     int labelFs = 17;
-    DrawText(label, (int)rect.x + 4, (int)rect.y - labelFs - 5, labelFs, REG_LABEL);
+    DrawText(label, static_cast<int>(rect.x) + 4, static_cast<int>(rect.y) - labelFs - 5, labelFs, REG_LABEL);
 
     char display[33] = "";
-    int  len = (int)strlen(buffer);
+    int  len = static_cast<int>(strlen(buffer));
     if (isPassword) {
         for (int i = 0; i < len && i < 32; i++) display[i] = '*';
         display[len] = '\0';
@@ -106,18 +106,18 @@ static void RegDrawInputBox(Rectangle rect, const char* label, char* buffer,
     }
 
     int fs = 22;
-    DrawText(display, (int)rect.x + 14, (int)(rect.y + rect.height / 2 - fs / 2), fs, REG_WHITE);
+    DrawText(display, static_cast<int>(rect.x) + 14, static_cast<int>(rect.y + rect.height / 2 - fs / 2), fs, REG_WHITE);
 
-    if (focused && (int)(GetTime() * 2) % 2 == 0) {
-        int curX = (int)rect.x + 14 + MeasureText(display, fs);
-        DrawRectangle(curX, (int)(rect.y + rect.height / 2 - fs / 2), 2, fs, REG_WHITE);
+    if (focused && static_cast<int>(GetTime() * 2) % 2 == 0) {
+        int curX = static_cast<int>(rect.x) + 14 + MeasureText(display, fs);
+        DrawRectangle(curX, static_cast<int>(rect.y + rect.height / 2 - fs / 2), 2, fs, REG_WHITE);
     }
 
     if (focused) {
         int ch = GetCharPressed();
         while (ch != 0) {
             if (ch >= 32 && ch <= 126 && len < maxLen - 1) {
-                buffer[len++] = (char)ch;
+                buffer[len++] = static_cast<char>(ch);
                 buffer[len] = '\0';
             }
             ch = GetCharPressed();
@@ -139,8 +139,8 @@ static bool RegDrawButton(Rectangle rect, const char* text, Vector2 mouse,
 
     int fs = 22, tw = MeasureText(text, fs);
     RegDrawPixelText(text,
-        (int)(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
-        (int)(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.x + rect.width / 2 - tw / 2) + (isDown ? 1 : 0),
+        static_cast<int>(rect.y + rect.height / 2 - fs / 2) + (isDown ? 1 : 0),
         fs, REG_WHITE);
 
     return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
@@ -159,34 +159,34 @@ void DrawRegister(Screen& currentScreen) {
 
     DrawRectangle(0, 0, screenW / 2, screenH, REG_BG_LEFT);
     DrawTexturePro(regClassroom,
-        { 0, 0, (float)regClassroom.width, (float)regClassroom.height },
-        { (float)(screenW / 2), 0, (float)(screenW / 2), (float)screenH },
+        { 0, 0, static_cast<float>(regClassroom.width), static_cast<float>(regClassroom.height) },
+        { static_cast<float>(screenW / 2), 0, static_cast<float>(screenW / 2), static_cast<float>(screenH) },
         { 0, 0 }, 0.0f, WHITE);
     DrawRectangle(screenW / 2, 0, screenW / 2, screenH, { 0,0,0,100 });
 
     float brainH = screenH * 0.55f;
-    float brainW = brainH * ((float)regBrain.width / regBrain.height);
+    float brainW = brainH * (static_cast<float>(regBrain.width) / regBrain.height);
     float brainX = (screenW / 2.0f - brainW) / 2.0f;
     float brainY = screenH - brainH;
     DrawTexturePro(regBrain,
-        { 0, 0, (float)regBrain.width, (float)regBrain.height },
+        { 0, 0, static_cast<float>(regBrain.width), static_cast<float>(regBrain.height) },
         { brainX, brainY, brainW, brainH }, { 0,0 }, 0.0f, WHITE);
 
     float pulse = (sinf(GetTime() * 3.0f) + 1.0f) / 2.0f;
-    unsigned char br = (unsigned char)(180 + pulse * 75);
+    unsigned char br = static_cast<unsigned char>(180 + pulse * 75);
     float lampH = brainH * 0.65f;
-    float lampW = lampH * ((float)regLamp.width / regLamp.height);
+    float lampW = lampH * (static_cast<float>(regLamp.width) / regLamp.height);
     float lampX = brainX + brainW * 0.5f - lampW * 0.5f;
     float lampY = brainY - lampH * 0.85f;
     DrawTexturePro(regLamp,
-        { 0, 0, (float)regLamp.width, (float)regLamp.height },
+        { 0, 0, static_cast<float>(regLamp.width), static_cast<float>(regLamp.height) },
         { lampX, lampY, lampW, lampH }, { 0,0 }, 0.0f, Color{ br, br, br, 255 });
 
     const char* title = "SIGN UP";
     int titleFs = 48, titleW = MeasureText(title, titleFs);
-    RegDrawPixelText(title, (int)(rightCenterX - titleW / 2), (int)(screenH * 0.05f), titleFs, REG_WHITE);
-    DrawRectangle((int)(screenW * 0.55f), (int)(screenH * 0.05f + titleFs + 8),
-        (int)(screenW * 0.38f), 3, REG_PANEL_B);
+    RegDrawPixelText(title, static_cast<int>(rightCenterX - titleW / 2), static_cast<int>(screenH * 0.05f), titleFs, REG_WHITE);
+    DrawRectangle(static_cast<int>(screenW * 0.55f), static_cast<int>(screenH * 0.05f + titleFs + 8),
+        static_cast<int>(screenW * 0.38f), 3, REG_PANEL_B);
 
     float bw = screenW * 0.32f;
     float bh = 46.0f;
@@ -207,8 +207,8 @@ void DrawRegister(Screen& currentScreen) {
     RegDrawInputBox(passRect, "PASSWORD", regPassword, 32, regFocus == 1, true);
     RegDrawInputBox(confirmRect, "CONFIRM PASSWORD", regConfirm, 32, regFocus == 2, true);
 
-    int passLen = (int)strlen(regPassword);
-    DrawText("Minimum 3 characters", (int)bx + 2, (int)(passRect.y + bh + 8), 14,
+    int passLen = static_cast<int>(strlen(regPassword));
+    DrawText("Minimum 3 characters", static_cast<int>(bx) + 2, static_cast<int>(passRect.y + bh + 8), 14,
         passLen >= 3 ? REG_SUCCESS : REG_HINT);
 
     float    btnW = bw * 0.65f;
@@ -223,7 +223,7 @@ void DrawRegister(Screen& currentScreen) {
             strcpy(regErrorMsg, "Please fill in all fields.");
             regShowError = true;
         }
-        else if ((int)strlen(regPassword) < 3) {
+        else if (static_cast<int>(strlen(regPassword)) < 3) {
             strcpy(regErrorMsg, "Password must be at least 3 characters.");
             regShowError = true;
         }
@@ -252,13 +252,13 @@ void DrawRegister(Screen& currentScreen) {
 
     if (regShowError) {
         int efw = MeasureText(regErrorMsg, 17);
-        DrawText(regErrorMsg, (int)(rightCenterX - efw / 2),
-            (int)(signupBtn.y + btnH + 10), 17, REG_ERR);
+        DrawText(regErrorMsg, static_cast<int>(rightCenterX - efw / 2),
+            static_cast<int>(signupBtn.y + btnH + 10), 17, REG_ERR);
     }
     if (regShowSuccess) {
         int sfw = MeasureText(regSuccessMsg, 17);
-        DrawText(regSuccessMsg, (int)(rightCenterX - sfw / 2),
-            (int)(signupBtn.y + btnH + 10), 17, REG_SUCCESS);
+        DrawText(regSuccessMsg, static_cast<int>(rightCenterX - sfw / 2),
+            static_cast<int>(signupBtn.y + btnH + 10), 17, REG_SUCCESS);
     }
 
     float    backW = bw * 0.45f;

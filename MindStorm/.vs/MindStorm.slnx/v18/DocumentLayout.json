@@ -3,40 +3,40 @@
   "WorkspaceRootPath": "D:\\MindStorm\\MindStorm\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\startGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\startGame.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\screen.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\rules.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\rules.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\MindStorm.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\mainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\mainMenu.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\login.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\rules.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\rules.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -50,17 +50,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "kingdom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeDocumentMoniker": "src\\kingdom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeToolTip": "src\\kingdom.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-19T19:53:12.205Z",
               "IsPinned": true,
@@ -68,92 +68,86 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "classroom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeDocumentMoniker": "src\\classroom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeToolTip": "src\\classroom.cpp",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAAAMwAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAI4BAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-18T19:08:51.888Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "startGame.cpp",
-              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\startGame.cpp",
-              "RelativeDocumentMoniker": "src\\startGame.cpp",
-              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\startGame.cpp",
-              "RelativeToolTip": "src\\startGame.cpp",
-              "ViewState": "AgIAAH0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:14.201Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "register.cpp",
-              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\register.cpp",
-              "RelativeDocumentMoniker": "src\\register.cpp",
-              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\register.cpp",
-              "RelativeToolTip": "src\\register.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:06.358Z"
+              "IsPinned": true,
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "MindStorm.cpp",
-              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp",
-              "RelativeDocumentMoniker": "src\\MindStorm.cpp",
-              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp",
-              "RelativeToolTip": "src\\MindStorm.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:03.777Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
               "Title": "mainMenu.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\mainMenu.cpp",
               "RelativeDocumentMoniker": "src\\mainMenu.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\mainMenu.cpp",
               "RelativeToolTip": "src\\mainMenu.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAiwGYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:41:00.703Z"
+              "WhenOpened": "2026-03-23T15:41:00.703Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 1,
+              "Title": "startGame.cpp",
+              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\startGame.cpp",
+              "RelativeDocumentMoniker": "src\\startGame.cpp",
+              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\startGame.cpp",
+              "RelativeToolTip": "src\\startGame.cpp",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAiwI8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-03-23T15:41:14.201Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "register.cpp",
+              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\register.cpp",
+              "RelativeDocumentMoniker": "src\\register.cpp",
+              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\register.cpp",
+              "RelativeToolTip": "src\\register.cpp",
+              "ViewState": "AgIAAPsAAAAAAAAAAAAiwBMBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-03-23T15:41:06.358Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "login.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\login.cpp",
               "RelativeDocumentMoniker": "src\\login.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\login.cpp",
               "RelativeToolTip": "src\\login.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMcAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAANEAAAAAAAAAAAAiwOQAAABiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-23T15:26:41.871Z"
+              "WhenOpened": "2026-03-23T15:26:41.871Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "rules.cpp",
-              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\rules.cpp",
-              "RelativeDocumentMoniker": "src\\rules.cpp",
-              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\rules.cpp",
-              "RelativeToolTip": "src\\rules.cpp",
-              "ViewState": "AgIAAEsAAAAAAAAAAADgvxUAAAA9AAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "MindStorm.cpp",
+              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp",
+              "RelativeDocumentMoniker": "src\\MindStorm.cpp",
+              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\MindStorm.cpp",
+              "RelativeToolTip": "src\\MindStorm.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-16T18:36:15.647Z"
+              "WhenOpened": "2026-03-23T15:41:03.777Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "screen.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\screen.cpp",
               "RelativeDocumentMoniker": "src\\screen.cpp",
@@ -161,7 +155,21 @@
               "RelativeToolTip": "src\\screen.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-12T19:23:00.862Z"
+              "WhenOpened": "2026-03-12T19:23:00.862Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "rules.cpp",
+              "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\rules.cpp",
+              "RelativeDocumentMoniker": "src\\rules.cpp",
+              "ToolTip": "D:\\MindStorm\\MindStorm\\src\\rules.cpp",
+              "RelativeToolTip": "src\\rules.cpp",
+              "ViewState": "AgIAABQAAAAAAAAAAAASwCMAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-03-16T18:36:15.647Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -171,9 +179,10 @@
               "RelativeDocumentMoniker": "src\\game.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\game.cpp",
               "RelativeToolTip": "src\\game.cpp",
-              "ViewState": "AgIAAK0AAAAAAAAAAAAjwMEAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAGkBAAAAAAAAAAAkwIcBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-03-16T16:27:44.057Z"
+              "WhenOpened": "2026-03-16T16:27:44.057Z",
+              "EditorCaption": ""
             }
           ]
         }

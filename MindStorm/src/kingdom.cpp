@@ -113,7 +113,7 @@ static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Co
             if (c == ' ') strncat(line, " ", 510);
             word[0] = '\0'; if (c == '\0') break;
         }
-        else { int len = (int)strlen(word); word[len] = c; word[len + 1] = '\0'; }
+        else { int len = static_cast<int>(strlen(word)); word[len] = c; word[len + 1] = '\0'; }
         i++;
     }
     if (strlen(line) > 0) DrawText(line, x, lineY, fs, col);
@@ -125,7 +125,7 @@ static bool DrawKBtn(Rectangle rect, const char* text, Vector2 mouse, Color norm
     DrawRectangleRounded(rect, 0.2f, 6, isHover ? hover : normal);
     int fs = 11;
     int tw = MeasureText(text, fs);
-    DrawText(text, (int)(rect.x + rect.width / 2 - tw / 2), (int)(rect.y + rect.height / 2 - fs / 2), fs, WHITE);
+    DrawText(text, static_cast<int>(rect.x + rect.width / 2 - tw / 2), static_cast<int>(rect.y + rect.height / 2 - fs / 2), fs, WHITE);
     return isHover && IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
 }
 
@@ -136,7 +136,7 @@ static void DrawBookScreen(float* outLX, float* outLY, float* outRX, float* outR
     float nbX = cx - nbW / 2.0f; float nbY = cy - nbH / 2.0f;
 
     DrawRectangle(0, 0, screenW, screenH, { 0,0,0,150 });
-    DrawTexturePro(kgBook, { 0, 0, (float)kgBook.width, (float)kgBook.height }, { nbX, nbY, nbW, nbH }, { 0, 0 }, 0.0f, WHITE);
+    DrawTexturePro(kgBook, { 0, 0, static_cast<float>(kgBook.width), static_cast<float>(kgBook.height) }, { nbX, nbY, nbW, nbH }, { 0, 0 }, 0.0f, WHITE);
 
     float pad = 10.0f;
     *outLX = nbX + nbW * 0.165f + pad; *outLY = nbY + nbH * 0.230f + pad;
@@ -149,7 +149,7 @@ void DrawKingdom(Screen& currentScreen) {
     if (!kgBookLoaded) { kgBook = LoadTexture("assets/book.png");                kgBookLoaded = true; }
 
     Vector2 mouse = GetMousePosition();
-    DrawTexturePro(kgBg, { 0, 0, (float)kgBg.width, (float)kgBg.height }, { 0, 0, (float)screenW, (float)screenH }, { 0, 0 }, 0.0f, WHITE);
+    DrawTexturePro(kgBg, { 0, 0, static_cast<float>(kgBg.width), static_cast<float>(kgBg.height) }, { 0, 0, static_cast<float>(screenW), static_cast<float>(screenH) }, { 0, 0 }, 0.0f, WHITE);
 
     if (kState == KS_MAIN) {
         float bW = 140.0f; float bH = 22.0f;
@@ -173,10 +173,10 @@ void DrawKingdom(Screen& currentScreen) {
     static int permanentWrongCounts[5] = { -1,-1,-1,-1,-1 };
 
     if (kState == KS_GRADES) {
-        DrawText("REPORT CARD", (int)(leftX + pageW / 2 - 40), (int)leftY + 5, 14, { 40,50,90,255 });
+        DrawText("REPORT CARD", static_cast<int>(leftX + pageW / 2 - 40), static_cast<int>(leftY) + 5, 14, { 40,50,90,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             float y = leftY + 45 + (i * 30);
-            DrawText(subjectNames[i], (int)leftX + 10, (int)y, 11, { 30,30,30,255 });
+            DrawText(subjectNames[i], static_cast<int>(leftX) + 10, static_cast<int>(y), 11, { 30,30,30,255 });
 
             if (subjectTested[i]) {
                 if (permanentWrongCounts[i] == -1)
@@ -185,30 +185,30 @@ void DrawKingdom(Screen& currentScreen) {
                 const char* g = GetGrade(permanentWrongCounts[i]);
                 Color gradeCol = GetGradeColor(g);
 
-                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 12, gradeCol);
-                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 10, { (unsigned char)(gradeCol.r / 2), (unsigned char)(gradeCol.g / 2), (unsigned char)(gradeCol.b / 2), 255 });
-                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 9, gradeCol);
+                DrawCircle(static_cast<int>(leftX + pageW - 22), static_cast<int>(y + 7), 12, gradeCol);
+                DrawCircle(static_cast<int>(leftX + pageW - 22), static_cast<int>(y + 7), 10, { static_cast<unsigned char>(gradeCol.r / 2), static_cast<unsigned char>(gradeCol.g / 2), static_cast<unsigned char>(gradeCol.b / 2), 255 });
+                DrawCircle(static_cast<int>(leftX + pageW - 22), static_cast<int>(y + 7), 9, gradeCol);
 
                 int tw = MeasureText(g, 12);
-                DrawText(g, (int)(leftX + pageW - 22 - tw / 2), (int)(y + 1), 12, WHITE);
+                DrawText(g, static_cast<int>(leftX + pageW - 22 - tw / 2), static_cast<int>(y + 1), 12, WHITE);
             }
             else {
-                DrawCircle((int)(leftX + pageW - 22), (int)(y + 7), 9, { 180,180,180,200 });
-                DrawText("-", (int)(leftX + pageW - 25), (int)(y + 1), 12, WHITE);
+                DrawCircle(static_cast<int>(leftX + pageW - 22), static_cast<int>(y + 7), 9, { 180,180,180,200 });
+                DrawText("-", static_cast<int>(leftX + pageW - 25), static_cast<int>(y + 1), 12, WHITE);
             }
 
-            DrawLine((int)leftX + 5, (int)y + 20, (int)(leftX + pageW - 5), (int)y + 20, { 0,0,0,25 });
+            DrawLine(static_cast<int>(leftX) + 5, static_cast<int>(y) + 20, static_cast<int>(leftX + pageW - 5), static_cast<int>(y) + 20, { 0,0,0,25 });
         }
 
-        DrawText("NOTES:", (int)rightX + 10, (int)rightY + 10, 12, DARKGRAY);
-        DrawWrappedText("Perform better in class quizzes to improve your final grade. Homework helps you practice!", (int)rightX + 10, (int)rightY + 40, (int)pageW - 20, 10, GRAY);
+        DrawText("NOTES:", static_cast<int>(rightX) + 10, static_cast<int>(rightY) + 10, 12, DARKGRAY);
+        DrawWrappedText("Perform better in class quizzes to improve your final grade. Homework helps you practice!", static_cast<int>(rightX) + 10, static_cast<int>(rightY) + 40, static_cast<int>(pageW) - 20, 10, GRAY);
 
         if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "BACK", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_MAIN;
         if (IsKeyPressed(KEY_ESCAPE)) kState = KS_MAIN;
     }
 
     if (kState == KS_SUBJECT_SELECT) {
-        DrawText("CHOOSE SUBJECT", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 12, { 60,70,30,255 });
+        DrawText("CHOOSE SUBJECT", static_cast<int>(leftX + pageW / 2 - 50), static_cast<int>(leftY) + 5, 12, { 60,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             Rectangle r = { btnX, leftY + 35 + i * 28, btnW, 24 };
             bool      hasW = subjectTested[i] && wrongCounts[i] > 0;
@@ -220,13 +220,13 @@ void DrawKingdom(Screen& currentScreen) {
 
     if (kState == KS_HOMEWORK) {
         if (kHwDone) {
-            DrawText("HOMEWORK DONE!", (int)(leftX + pageW / 2 - 50), (int)leftY + 30, 15, { 40,80,30,255 });
+            DrawText("HOMEWORK DONE!", static_cast<int>(leftX + pageW / 2 - 50), static_cast<int>(leftY) + 30, 15, { 40,80,30,255 });
             if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "FINISH", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_SUBJECT_SELECT;
         }
         else {
             WrongEntry& we = wrongAnswers[kSubject][kHwOrder[kHwCurrent]];
 
-            DrawWrappedText(we.text, (int)leftX + 8, (int)leftY + 20, (int)pageW - 16, 12, BLACK);
+            DrawWrappedText(we.text, static_cast<int>(leftX) + 8, static_cast<int>(leftY) + 20, static_cast<int>(pageW) - 16, 12, BLACK);
 
             float aW = (pageW - 5) / 2, aH = pageH * 0.18f;
             for (int i = 0; i < 4; i++) {
@@ -235,7 +235,7 @@ void DrawKingdom(Screen& currentScreen) {
                 Color bc = { 210,210,190,200 };
                 if (kHwAnswered) bc = (i == we.correct) ? LIME : ((i == kHwSelected) ? RED : LIGHTGRAY);
                 DrawRectangleRounded({ bx, by, aW, aH }, 0.2f, 4, bc);
-                DrawWrappedText(we.options[i], (int)bx + 4, (int)by + 4, (int)aW - 8, 10, BLACK);
+                DrawWrappedText(we.options[i], static_cast<int>(bx) + 4, static_cast<int>(by) + 4, static_cast<int>(aW) - 8, 10, BLACK);
                 if (!kHwAnswered && CheckCollisionPointRec(mouse, { bx,by,aW,aH }) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
                     kHwSelected = i;
                     kHwAnswered = true;
@@ -247,7 +247,7 @@ void DrawKingdom(Screen& currentScreen) {
             if (kHwAnswered) {
                 const char* msg = "Press [ENTER] to continue";
                 int mtw = MeasureText(msg, 10);
-                DrawText(msg, (int)(rightX + pageW / 2 - mtw / 2), (int)(rightY + pageH - 25), 10, DARKGRAY);
+                DrawText(msg, static_cast<int>(rightX + pageW / 2 - mtw / 2), static_cast<int>(rightY + pageH - 25), 10, DARKGRAY);
             }
 
             if (kHwAnswered && (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))) {
@@ -276,7 +276,7 @@ void DrawKingdom(Screen& currentScreen) {
     }
 
     if (kState == KS_REVISE) {
-        DrawText("REVISION CENTER", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 13, { 40,70,30,255 });
+        DrawText("REVISION CENTER", static_cast<int>(leftX + pageW / 2 - 50), static_cast<int>(leftY) + 5, 13, { 40,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             if (DrawKBtn({ btnX, leftY + 35 + i * 28, btnW, 24 }, subjectNames[i], mouse, { 50,80,40,220 }, { 70,110,50,255 })) {
                 kSubject = i; kState = KS_REVISE_SUBJECT;
@@ -286,12 +286,12 @@ void DrawKingdom(Screen& currentScreen) {
     }
 
     if (kState == KS_REVISE_SUBJECT) {
-        DrawText(subjectNames[kSubject], (int)(leftX + pageW / 2 - 30), (int)leftY + 5, 12, { 50,70,30,255 });
-        BeginScissorMode((int)leftX, (int)leftY + 25, (int)(pageW * 2), (int)pageH - 60);
+        DrawText(subjectNames[kSubject], static_cast<int>(leftX + pageW / 2 - 30), static_cast<int>(leftY) + 5, 12, { 50,70,30,255 });
+        BeginScissorMode(static_cast<int>(leftX), static_cast<int>(leftY) + 25, static_cast<int>(pageW * 2), static_cast<int>(pageH) - 60);
         for (int i = 0; i < 8; i++) {
             float px = (i < 4) ? leftX + 8 : rightX + 8;
             float py = leftY + 40 + (i % 4) * 60;
-            DrawWrappedText(subjectLessons[kSubject][i], (int)px, (int)py, (int)pageW - 16, 10, { 40,50,30,255 });
+            DrawWrappedText(subjectLessons[kSubject][i], static_cast<int>(px), static_cast<int>(py), static_cast<int>(pageW) - 16, 10, { 40,50,30,255 });
         }
         EndScissorMode();
         if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "BACK", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_REVISE;
