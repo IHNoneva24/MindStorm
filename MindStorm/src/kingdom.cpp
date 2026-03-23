@@ -69,7 +69,6 @@ static bool         kHwDone = false;
 static int          kHwOrder[MAX_WRONG];
 static bool         kHwResults[MAX_WRONG];
 static int          kHwCount = 0;
-static int          kRevScroll = 0;
 
 static Texture2D kgBg;
 static Texture2D kgBook;
@@ -146,7 +145,7 @@ static void DrawBookScreen(float* outLX, float* outLY, float* outRX, float* outR
 }
 
 void DrawKingdom(Screen& currentScreen) {
-    if (!kgBgLoaded) { kgBg = LoadTexture("assets/kingdom-background.png"); kgBgLoaded = true; }
+    if (!kgBgLoaded) { kgBg = LoadTexture("assets/kingdom_background.png"); kgBgLoaded = true; }
     if (!kgBookLoaded) { kgBook = LoadTexture("assets/book.png");                kgBookLoaded = true; }
 
     Vector2 mouse = GetMousePosition();
@@ -280,7 +279,7 @@ void DrawKingdom(Screen& currentScreen) {
         DrawText("REVISION CENTER", (int)(leftX + pageW / 2 - 50), (int)leftY + 5, 13, { 40,70,30,255 });
         for (int i = 0; i < NUM_SUBJECTS; i++) {
             if (DrawKBtn({ btnX, leftY + 35 + i * 28, btnW, 24 }, subjectNames[i], mouse, { 50,80,40,220 }, { 70,110,50,255 })) {
-                kSubject = i; kRevScroll = 0; kState = KS_REVISE_SUBJECT;
+                kSubject = i; kState = KS_REVISE_SUBJECT;
             }
         }
         if (DrawKBtn({ btnX, leftY + pageH - 25, btnW, 20 }, "BACK", mouse, { 100,40,20,220 }, { 130,50,30,255 })) kState = KS_MAIN;
@@ -288,12 +287,10 @@ void DrawKingdom(Screen& currentScreen) {
 
     if (kState == KS_REVISE_SUBJECT) {
         DrawText(subjectNames[kSubject], (int)(leftX + pageW / 2 - 30), (int)leftY + 5, 12, { 50,70,30,255 });
-        kRevScroll -= (int)(GetMouseWheelMove() * 15);
-        if (kRevScroll < 0) kRevScroll = 0;
         BeginScissorMode((int)leftX, (int)leftY + 25, (int)(pageW * 2), (int)pageH - 60);
         for (int i = 0; i < 8; i++) {
             float px = (i < 4) ? leftX + 8 : rightX + 8;
-            float py = leftY + 40 + (i % 4) * 60 - kRevScroll;
+            float py = leftY + 40 + (i % 4) * 60;
             DrawWrappedText(subjectLessons[kSubject][i], (int)px, (int)py, (int)pageW - 16, 10, { 40,50,30,255 });
         }
         EndScissorMode();

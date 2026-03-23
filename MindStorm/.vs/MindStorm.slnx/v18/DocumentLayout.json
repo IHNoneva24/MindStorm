@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\MindStorm\\MindStorm\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\kingdom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|solutionrelative:src\\classroom.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A192E885-170F-4979-80AA-4C0D38C4E2E8}|MindStorm.vcxproj|D:\\MindStorm\\MindStorm\\src\\register.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -50,17 +50,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "kingdom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeDocumentMoniker": "src\\kingdom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\kingdom.cpp",
               "RelativeToolTip": "src\\kingdom.cpp",
-              "ViewState": "AgIAAB4BAAAAAAAAAAAiwC0BAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-19T19:53:12.205Z",
               "IsPinned": true,
@@ -68,17 +68,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "classroom.cpp",
               "DocumentMoniker": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeDocumentMoniker": "src\\classroom.cpp",
               "ToolTip": "D:\\MindStorm\\MindStorm\\src\\classroom.cpp",
               "RelativeToolTip": "src\\classroom.cpp",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAMwAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAMwAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-03-18T19:08:51.888Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
