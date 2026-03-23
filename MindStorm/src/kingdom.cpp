@@ -1,4 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
+#pragma warning(disable: 6053)
 #include "enum.h"
 #include "screens.h"
 #include "screen.h"

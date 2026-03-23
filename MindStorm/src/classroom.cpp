@@ -144,7 +144,7 @@ static Question literatureQ[] = {
 
 static Question* clsQuestions = nullptr;
 static int       clsOrder[MAX_Q];
-static int       clsPlayerAnswers[MAX_Q];
+static int       clsPlayerAnswers[MAX_Q + 1];
 static int       clsCurrent = 0;
 static int       clsCorrect = 0;
 static int       clsWrong = 0;
@@ -188,12 +188,10 @@ static void InitClassroom() {
 
 static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Color col) {
     char buf[512];
-    strncpy(buf, text, 511);
-    buf[511] = '\0';
+    strcpy_s(buf, sizeof(buf), text);
     char line[512] = "";
     char word[128] = "";
-    int  lineY = y;
-    int  i = 0;
+    int  lineY = y, i = 0;
     while (true) {
         char c = buf[i];
         if (c == ' ' || c == '\0') {
@@ -201,24 +199,25 @@ static void DrawWrappedText(const char* text, int x, int y, int maxW, int fs, Co
             sprintf_s(test, sizeof(test), "%s%s", line, word);
             if (MeasureText(test, fs) > maxW && strlen(line) > 0) {
                 DrawText(line, x, lineY, fs, col);
-                lineY += fs + 4;
-                strncpy(line, word, 511);
+                lineY += fs + 3;
+                strcpy_s(line, sizeof(line), word);
+                line[strlen(line)] = '\0';
             }
             else {
-                strncpy(line, test, 511);
+                strcpy_s(line, sizeof(line), test);
             }
-            if (c == ' ') strncat(line, " ", 510);
+            if (c == ' ') strcat_s(line, sizeof(line), " ");
             word[0] = '\0';
             if (c == '\0') break;
         }
         else {
             int len = (int)strlen(word);
-            word[len] = c; word[len + 1] = '\0';
+            word[len] = c;
+            word[len + 1] = '\0';
         }
         i++;
     }
-    if (strlen(line) > 0)
-        DrawText(line, x, lineY, fs, col);
+    if (strlen(line) > 0) DrawText(line, x, lineY, fs, col);
 }
 
 void DrawClassroom(Screen& currentScreen) {
@@ -402,11 +401,10 @@ void DrawClassroom(Screen& currentScreen) {
         }
         else if (CheckCollisionPointRec(mouse, btn)) {
             bgCol = { 40, 130, 50, 230 };
-            if (IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
+            if (!clsAnswered && clsCurrent < MAX_Q && CheckCollisionPointRec(mouse, btn) && IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
                 clsSelected = i;
                 clsAnswered = true;
                 clsPlayerAnswers[clsCurrent] = i;
-                if (i == q.correct) clsCorrect++; else clsWrong++;
             }
         }
 

@@ -1,22 +1,4 @@
 ﻿  classroom.cpp
-  game.cpp
-  kingdom.cpp
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\game.cpp(169,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
-  mainMenu.cpp
-  MindStorm.cpp
-  register.cpp
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\register.cpp(175,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\register.cpp(265,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-  rules.cpp
-  screen.cpp
-  login.cpp
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\login.cpp(177,35): warning C4244: 'argument': conversion from 'double' to 'float', possible loss of data
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\login.cpp(228,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-  startGame.cpp
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\startGame.cpp(65,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\src\startGame.cpp(66,16): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-  Generating Code...
-LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
-  MindStorm.vcxproj -> C:\Users\iveta\Desktop\New folder (2)\MindStorm\MindStorm\x64\Debug\MindStorm.exe
+  MindStorm.vcxproj -> D:\MindStorm\MindStorm\x64\Debug\MindStorm.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.
