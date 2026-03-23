@@ -7,6 +7,13 @@
       alt="Thoughts are not facts GIF"
       width="250">
   </a>
+<p align="center">
+<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/IHNoneva24/MindStorm">
+<img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/IHNoneva24/MindStorm">
+<img alt="GitHub language count" src="https://img.shields.io/github/languages/count/IHNoneva24/MindStorm">
+</p>
+ 
+ 
 </div>
 
 
@@ -61,7 +68,7 @@ Mindstorm is an educational game that helps students prepare for tests in an eas
 
 ## 📁 Documents
 + [Presentation](https://codingburgas-my.sharepoint.com/:p:/g/personal/ihnoneva24_codingburgas_bg/IQDxNegdaOTrRJjqdbxE-O2gAVyDnqdeVmyVrgj4gRoA6W4?e=t6EwFO)
-+ [Documentation](https://codingburgas-my.sharepoint.com/:w:/g/personal/ihnoneva24_codingburgas_bg/IQAs6cLmXbQ8Tac-sEqlKanLAVaFxwtQsMPF-eaAJtQof0E?e=qzSPb6)
++ [Documentation](https://codingburgas-my.sharepoint.com/:w:/g/personal/ihnoneva24_codingburgas_bg/IQDJPAx-fO_9QI2Yd9Wczu5qAYnXnBoh71_mhq0wrHpX36A?e=u73isD)
  
  
 
